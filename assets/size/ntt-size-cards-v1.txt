@@ -1,0 +1,286 @@
+<!--
+  NTT Size Cards v1 (Dec 2026)
+  For ".02 Custom Request Form - Quick Tap" (GHL form cykuqoLLmqzNFaTbI96o).
+
+  Paste this whole block into ONE "Html" element in the form. It can sit anywhere;
+  its own spot stays hidden and it moves its parts into place.
+
+  1. "06 About how big?" (Approx. Tattoo Size, field PAJmwY0CE1jixRMbluFp)
+     The seven native answers show as body-map cards: four sizes, full coverage,
+     "Exact as reference photo" and "Not sure yet". Tapping a card taps the native
+     answer in the same position, so what GHL saves does not change. The cards redraw
+     on the body area picked in "05 Where is it going?" (field dlNYFZHRq7MzW1TKD5Df),
+     with a Female / Male switch. Images: nicktylertattoo.com/assets/size/
+     size-<area>-<f|m>.jpg, five tiles across (sizes 2.5, 4.5, 7.5, 11 in, then full).
+
+  2. "07 Tattoos, scars or a cover-up near the spot?" (No / Yes) sits above the
+     placement photo field (field kmnRmPytKeysLInmmiBa). The upload only shows on Yes.
+     The answer itself is not saved; the photos are the record.
+
+  Safe by design: if a field id changes, the size field stops having 7 answers, or the
+  answers move around, that part does nothing and the form looks exactly as before.
+  Keep the native size field and the placement photo field in the form.
+  To undo: delete the Html element and save the form.
+
+  The native size answers, in order (the three middle ones renamed Dec 2026 to close
+  the gaps): Less than 3" (Thumb Size), 3-6" (Palm-Hand Size), 6-9" (Forearm Size),
+  9"+ (iPad Size), Full Arm or Leg Sleeve/Back/Chest etc., Exact as reference photo,
+  Undecided. The block also works with the old 4-6", 7-9" and 10"+ wording.
+-->
+<div id="ntt-size-root"></div>
+
+<style>
+#nsz,#nsg{--gold:#B8A98A;--ink:#0A0A0B;--cream:#EDEAE3;--line:#45433F;--card:#141414;--muted:#9A9893;
+  font-family:inherit;color:var(--cream);text-align:left}
+#nsz *,#nsg *{box-sizing:border-box}
+#nsz [hidden],#nsg [hidden]{display:none!important}
+#nsz button,#nsg button{font-family:inherit;-webkit-tap-highlight-color:transparent;margin:0}
+#nsz button:focus-visible,#nsg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html.nsz-on [id*="_PAJmwY0CE1jixRMbluFp_"] .option-radio{display:none!important}
+#nsz{display:flex;flex-direction:column;gap:10px;margin:0 0 4px}
+#nsz .nsz-desc{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+#nsz .nsz-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
+#nsz .nsz-show{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+#nsz .nsz-seg{display:flex;gap:4px}
+/* borders are spelled out with !important: the form's own button styles otherwise wipe them */
+#nsz .nsz-seg button,#nsg .nsg-row button,#nsz .nsz-card,#nsz .nsz-chip{border-width:1px!important;border-style:solid!important;border-color:#45433F!important;border-radius:2px!important}
+#nsz .nsz-seg button[aria-pressed="true"],#nsg .nsg-row button[aria-pressed="true"],#nsz .nsz-card[aria-pressed="true"],#nsz .nsz-chip[aria-pressed="true"]{border-color:#B8A98A!important}
+#nsz .nsz-seg button,#nsg .nsg-row button{height:36px;padding:0 14px;font-size:14px;font-weight:500;cursor:pointer;background:transparent;color:var(--cream)}
+#nsz .nsz-seg button[aria-pressed="true"],#nsg .nsg-row button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+#nsz .nsz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#nsz .nsz-card{display:flex;flex-direction:column;width:100%;padding:0;text-align:left;cursor:pointer;overflow:hidden;
+  background:var(--card);color:var(--cream);box-shadow:none}
+#nsz .nsz-img{display:block;width:100%;aspect-ratio:342/380;flex:none;background-color:var(--card);background-repeat:no-repeat;background-size:500% 100%}
+#nsz .nsz-txt{display:flex;flex-direction:column;justify-content:center;gap:2px;width:100%;min-height:62px;padding:8px 12px;flex:none;background:var(--card)}
+#nsz .nsz-txt b{font-size:16px;font-weight:700;line-height:20px;color:var(--cream)}
+#nsz .nsz-txt small{font-size:14px;line-height:18px;color:var(--muted)}
+#nsz .nsz-card.nsz-full{flex-direction:row;align-items:stretch}
+#nsz .nsz-full .nsz-img{width:126px;height:140px;aspect-ratio:auto}
+#nsz .nsz-full .nsz-txt{flex:1;min-width:0;gap:4px;padding:0 16px}
+#nsz .nsz-card[aria-pressed="true"]{box-shadow:0 0 0 1px #B8A98A}
+#nsz .nsz-card[aria-pressed="true"] .nsz-txt{background:var(--gold)}
+#nsz .nsz-card[aria-pressed="true"] .nsz-txt b{color:var(--ink)}
+#nsz .nsz-card[aria-pressed="true"] .nsz-txt small{color:#2A2925}
+#nsz .nsz-chip{display:flex;align-items:center;gap:12px;min-height:52px;width:100%;padding:8px 16px;font-size:16px;font-weight:500;text-align:left;
+  cursor:pointer;background:transparent;color:var(--cream)}
+#nsz .nsz-chip svg{flex:none}
+#nsz .nsz-chip small{font-size:14px;font-weight:400;color:var(--muted)}
+#nsz .nsz-chip[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+#nsz .nsz-chip[aria-pressed="true"] small{color:#2A2925}
+html.nsg-on [id*="_kmnRmPytKeysLInmmiBa_"]{display:none!important}
+html.nsg-on.nsg-yes [id*="_kmnRmPytKeysLInmmiBa_"]{display:block!important}
+html.nsg-on [id*="_kmnRmPytKeysLInmmiBa_"] label.field-label,
+html.nsg-on [id*="_kmnRmPytKeysLInmmiBa_"] .short-label{display:none!important}
+html.nsg-on.nsg-yes [id*="_kmnRmPytKeysLInmmiBa_"]{margin-top:0!important}
+#nsg{margin:18px 0 16px!important;padding:0!important}
+#nsg .nsg-q{display:block;margin:0 0 10px;font-size:18px;font-weight:500;line-height:1.3;color:var(--cream)}
+#nsg .nsg-n{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;color:var(--gold);margin-right:10px}
+#nsg .nsg-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#nsg .nsg-row button{height:46px;font-size:15px}
+#nsg .nsg-hint{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+</style>
+
+<script>
+(function () {
+  if (window.__nttSizeCards) return;
+  window.__nttSizeCards = 1;
+
+  var SIZE_ID = 'PAJmwY0CE1jixRMbluFp', AREA_ID = 'dlNYFZHRq7MzW1TKD5Df', PHOTO_ID = 'kmnRmPytKeysLInmmiBa';
+  var BASE = 'https://nicktylertattoo.com/assets/size/', VER = '1';
+
+  /* native "Where is it going?" answer -> [image, drawn on, full coverage card] */
+  var AREAS = {
+    arm: ['arm', 'an average arm', 'Full sleeve'],
+    hand: ['hand', 'an average hand', 'The whole hand'],
+    shoulder: ['shoulder', 'an average shoulder', 'Shoulder to elbow'],
+    chest: ['chest', 'an average chest', 'Full chest'],
+    ribs: ['ribs', 'average ribs', 'Underarm to hip'],
+    back: ['back', 'an average back', 'Full back'],
+    spine: ['spine', 'an average spine', 'Neck to lower back'],
+    hip: ['hip', 'an average hip', 'Full hip'],
+    leg: ['leg', 'an average leg', 'Leg sleeve'],
+    foot: ['foot', 'an average foot', 'The whole foot'],
+    neck: ['neck', 'an average neck', 'Full neck'],
+    other: ['arm', 'an average forearm', 'Sleeve, back or chest']
+  };
+  /* the four size cards, in the same order as the first four native answers */
+  var SIZES = [['Under 3 in', 'Thumb size'], ['3 to 6 in', 'Palm to hand'], ['6 to 9 in', 'Forearm length'], ['9 in and up', 'iPad size']];
+  /* what each native answer must look like, so a reordered field is never mapped wrong */
+  var CHECK = [/3/, /6/, /9/, /(10|9)/, /full|sleeve/i, /reference/i, /undecided|not sure/i];
+
+  var state = { area: 'arm', sex: 'f' };
+  var ui = null, gate = null;
+
+  function wrap(id) { return document.querySelector('[id*="_' + id + '_"]'); }
+  function radios(w) { return w ? w.querySelectorAll('input[type="radio"]') : []; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function sizeOk(w) {
+    var r = radios(w);
+    if (r.length !== 7) return false;
+    for (var i = 0; i < 7; i++) if (!CHECK[i].test(r[i].value || '')) return false;
+    return true;
+  }
+
+  /* ---------- the size cards ---------- */
+  var ICON_REF = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="3" y="4" width="18" height="16"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><circle cx="16" cy="9" r="1.5"></circle></svg>';
+  var ICON_UNSURE = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 2.5"></circle><path d="M9.8 9.7a2.3 2.3 0 1 1 3.3 2c-.7.4-1.1.9-1.1 1.6v.4"></path><path d="M12 16.3v.4"></path></svg>';
+
+  function buildCards() {
+    var el = document.createElement('div');
+    el.id = 'nsz';
+    var cards = '';
+    for (var i = 0; i < SIZES.length; i++) {
+      cards += '<button type="button" class="nsz-card" data-i="' + i + '" aria-pressed="false">' +
+        '<span class="nsz-img" aria-hidden="true" style="background-position:' + (i * 25) + '% 0"></span>' +
+        '<span class="nsz-txt"><b>' + esc(SIZES[i][0]) + '</b><small>' + esc(SIZES[i][1]) + '</small></span></button>';
+    }
+    el.innerHTML =
+      '<p class="nsz-desc"></p>' +
+      '<div class="nsz-bar"><span class="nsz-show"></span>' +
+        '<div class="nsz-seg" role="group" aria-label="Body shown">' +
+          '<button type="button" data-sex="f" aria-pressed="true">Female</button>' +
+          '<button type="button" data-sex="m" aria-pressed="false">Male</button>' +
+        '</div></div>' +
+      '<div class="nsz-grid" role="group" aria-label="About how big?">' + cards + '</div>' +
+      '<button type="button" class="nsz-card nsz-full" data-i="4" aria-pressed="false">' +
+        '<span class="nsz-img" aria-hidden="true" style="background-position:100% 0"></span>' +
+        '<span class="nsz-txt"><b>Full coverage</b><small class="nsz-fullsub"></small></span></button>' +
+      '<button type="button" class="nsz-chip" data-i="5" aria-pressed="false">' + ICON_REF + '<span>Exact as reference photo</span></button>' +
+      '<button type="button" class="nsz-chip" data-i="6" aria-pressed="false">' + ICON_UNSURE + '<span>Not sure yet</span><small>help me size it</small></button>';
+
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b || !el.contains(b)) return;
+      if (b.hasAttribute('data-sex')) { state.sex = b.getAttribute('data-sex'); paint(); return; }
+      if (b.hasAttribute('data-i')) {
+        var r = radios(wrap(SIZE_ID))[+b.getAttribute('data-i')];
+        if (r && !r.checked) r.click();     /* the native answer: GHL saves exactly what it saved before */
+        syncSoon();
+      }
+    });
+    return el;
+  }
+
+  function mountCards() {
+    var w = wrap(SIZE_ID);
+    if (!w || !sizeOk(w)) return false;
+    if (!ui) ui = buildCards();
+    if (w.contains(ui)) return true;
+    var anchor = w.querySelector('.option-radio');
+    var box = anchor && anchor.closest('.flex-col');
+    if (!box || !box.parentNode) return false;
+    box.parentNode.insertBefore(ui, box.nextSibling);
+    document.documentElement.classList.add('nsz-on');
+    paint(); sync();
+    return true;
+  }
+
+  function setArea(value) {
+    var v = String(value || '').trim().toLowerCase();
+    state.area = AREAS[v] ? v : 'other';
+  }
+  function readArea() {
+    var r = radios(wrap(AREA_ID));
+    for (var i = 0; i < r.length; i++) if (r[i].checked) { setArea(r[i].value); return; }
+  }
+
+  function paint() {
+    if (!ui) return;
+    var a = AREAS[state.area] || AREAS.arm;
+    var url = 'url("' + BASE + 'size-' + a[0] + '-' + state.sex + '.jpg?v=' + VER + '")';
+    var imgs = ui.querySelectorAll('.nsz-img');
+    for (var i = 0; i < imgs.length; i++) imgs[i].style.backgroundImage = url;
+    ui.querySelector('.nsz-desc').textContent = 'Drawn to scale on ' + a[1] + '. Pick the closest and I\u2019ll fine-tune it.';
+    ui.querySelector('.nsz-show').textContent = 'Shown on: ' + (state.area === 'other' ? 'forearm' : state.area);
+    ui.querySelector('.nsz-fullsub').textContent = a[2];
+    var s = ui.querySelectorAll('[data-sex]');
+    for (var j = 0; j < s.length; j++) s[j].setAttribute('aria-pressed', s[j].getAttribute('data-sex') === state.sex ? 'true' : 'false');
+  }
+
+  /* the form redraws its answers a moment after a tap, so check again shortly after */
+  function syncSoon() { sync(); setTimeout(sync, 0); setTimeout(sync, 150); setTimeout(sync, 500); }
+  function sync() {
+    if (!ui) return;
+    var r = radios(wrap(SIZE_ID));
+    var b = ui.querySelectorAll('[data-i]');
+    for (var i = 0; i < b.length; i++) {
+      var on = !!(r[+b[i].getAttribute('data-i')] && r[+b[i].getAttribute('data-i')].checked);
+      b[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* ---------- the nearby tattoos / scars question ---------- */
+  function buildGate() {
+    var el = document.createElement('div');
+    el.id = 'nsg';
+    el.className = 'col-12 form-field-wrapper';
+    el.innerHTML =
+      '<div class="nsg-q" id="nsg-q"><span class="nsg-n" aria-hidden="true">07</span>Tattoos, scars or a cover-up near the spot?</div>' +
+      '<div class="nsg-row" role="group" aria-labelledby="nsg-q">' +
+        '<button type="button" data-v="no" aria-pressed="false">No</button>' +
+        '<button type="button" data-v="yes" aria-pressed="false">Yes</button>' +
+      '</div>' +
+      '<p class="nsg-hint" hidden>Add a quick photo of the spot with them in the shot, so I can design around them.</p>';
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-v]') : null;
+      if (!b) return;
+      var yes = b.getAttribute('data-v') === 'yes';
+      var bs = el.querySelectorAll('button[data-v]');
+      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i] === b ? 'true' : 'false');
+      el.querySelector('.nsg-hint').hidden = !yes;
+      document.documentElement.classList.toggle('nsg-yes', yes);
+    });
+    return el;
+  }
+
+  function mountGate() {
+    var p = wrap(PHOTO_ID);
+    if (!p || !p.parentNode || !p.querySelector('input[type="file"]')) return false;
+    if (!gate) gate = buildGate();
+    if (gate.parentNode === p.parentNode && gate.nextElementSibling === p) return true;
+    p.parentNode.insertBefore(gate, p);
+    document.documentElement.classList.add('nsg-on');
+    return true;
+  }
+
+  /* ---------- the Html element's own spot stays out of sight ---------- */
+  function hideHome() {
+    var root = document.getElementById('ntt-size-root');
+    var H = root && root.closest ? root.closest('.form-field-wrapper') : null;
+    if (!H || !H.id || document.getElementById('nsz-home')) return;
+    var st = document.createElement('style');
+    st.id = 'nsz-home';
+    st.textContent = '#' + (window.CSS && CSS.escape ? CSS.escape(H.id) : H.id) + '{display:none!important}';
+    document.head.appendChild(st);
+  }
+
+  function tick() {
+    mountCards();
+    mountGate();
+    hideHome();
+  }
+
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || t.type !== 'radio') return;
+    var aw = wrap(AREA_ID), sw = wrap(SIZE_ID);
+    if (aw && aw.contains(t) && t.checked) { setArea(t.value); paint(); setTimeout(function () { readArea(); paint(); }, 300); }
+    if (sw && sw.contains(t)) syncSoon();
+  }, true);
+
+  /* wait for the form to draw, then keep the parts in place if the form redraws */
+  var t0 = Date.now();
+  var poll = setInterval(function () {
+    tick();
+    var both = ui && gate && document.body.contains(ui) && document.body.contains(gate);
+    if (both || Date.now() - t0 > 20000) {
+      clearInterval(poll);
+      if (ui) { readArea(); paint(); sync(); }
+      setInterval(function () {
+        if ((ui && !document.body.contains(ui)) || (gate && !document.body.contains(gate))) { tick(); if (ui) { readArea(); paint(); sync(); } }
+      }, 1000);
+    }
+  }, 250);
+})();
+</script>
