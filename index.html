@@ -481,5 +481,32 @@
 
 <script src="/assets/js/catalog.js?v=20261003"></script>
 <script src="assets/js/shell.js?v=20261003"></script>
+<script>
+/* Live Google review count. GHL's review widget (the reviews GHL syncs from
+   Google) allows cross-origin reads, so each visit reads the current count
+   and the number in the markup is only the fallback. Runs when the page is
+   idle; any failure leaves the fallback in place. */
+(function(){
+  var spots = document.querySelectorAll('[data-rv="count"]');
+  if (!spots.length || !window.fetch) return;
+  var fallback = parseInt(spots[0].textContent, 10) || 0;
+  function go(){
+    fetch('https://reputationhub.site/reputation/widgets/review_widget/rG91PG0PfPxspxHXNgmW', {credentials: 'omit', referrerPolicy: 'no-referrer'})
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(h){
+        var c = /itemprop="reviewCount"[^>]*>\s*(\d+)\s*</.exec(h);
+        var a = /itemprop="ratingValue"[^>]*>\s*([\d.]+)\s*</.exec(h);
+        if (!c) return;
+        var n = +c[1];
+        if (n < 50 || n > 5000 || n < fallback - 10) return;
+        spots.forEach(function(el){ el.textContent = n; });
+        var say = document.querySelector('.rate__say');
+        if (a && +a[1] < 4.995 && say && say.lastChild) say.lastChild.nodeValue = ' reviews on Google';
+      })
+      .catch(function(){});
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(go, {timeout: 4000}); else setTimeout(go, 1500);
+})();
+</script>
 </body>
 </html>
