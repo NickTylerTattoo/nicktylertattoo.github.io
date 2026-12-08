@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261208">
 <script src="/assets/js/config.js?v=20261021"></script>
 <script src="/assets/js/backlog.js?v=20261021" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
@@ -34,10 +34,10 @@
 @media(max-width:760px){.pick{grid-template-columns:1fr}}
 .pk{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);padding:30px 28px;transition:border-color .3s}
 .pk:hover,.pk:focus-visible{border-color:var(--gold)}
-.pk__k{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.pk__t{font-weight:700;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;line-height:1.1}
-.pk__meta{font-family:var(--mono);font-size:.74rem;color:var(--bone-dim);line-height:1.9}
-.pk__go{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:14px}
+.pk__k{font-family:var(--mono);font-size:max(.62rem, var(--fs-min, 0px));letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.pk__t{font-weight:700;font-size:max(clamp(1.5rem,3vw,2rem), var(--fs-min, 0px));letter-spacing:-.02em;line-height:1.1}
+.pk__meta{font-family:var(--mono);font-size:max(.74rem, var(--fs-min, 0px));color:var(--bone-dim);line-height:1.9}
+.pk__go{font-family:var(--mono);font-size:max(.72rem, var(--fs-min, 0px));letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:14px}
 .reassure{max-width:1020px;margin:38px 0 0}
 </style>
 </head>

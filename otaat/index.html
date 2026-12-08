@@ -6,7 +6,7 @@
 <meta name="ntt-page" content="otaat">
 <title>One Tattoo At A Time · Free recovery tattoos · Nick Tyler Tattoo, Selden NY</title>
 <link rel="canonical" href="https://nicktylertattoo.com/otaat/">
-<meta name="description" content="A completely free monthly tattoo event honoring addiction recovery, remembrance, and the people who stand beside them. Numbers and dates, typewriter style, one client at a time. Back in October 2026.">
+<meta name="description" content="A completely free monthly tattoo event honoring addiction recovery, remembrance, and the people who stand beside them. Numbers and dates, typewriter style, one client at a time. Next date: Friday, January 29, 2027.">
 <meta name="theme-color" content="#090706">
 <meta property="og:title" content="One Tattoo At A Time · a Nick Tyler Tattoo initiative">
 <meta property="og:description" content="One story. One number. One tattoo at a time. Free recovery tattoos, the post that started it, and the words people left underneath.">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 <script src="/assets/js/config.js"></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
 <noscript>
@@ -93,7 +93,7 @@
           <a href="#ritual" class="btn btn--solid" data-cursor="link">How it works</a>
         </div>
         <div class="hero-meta mono">
-          <span><span class="dot"></span>Back in October</span>
+          <span><span class="dot"></span>Back Friday, January 29</span>
         </div>
       </div>
     </section>
@@ -262,8 +262,8 @@
     <section class="july" id="july">
       <div class="july-banner reveal">
         <div class="sidx mono">005 · The return</div>
-        <h2 class="july-big">OTAAT is back<br><em class="ser">this October.</em></h2>
-        <p class="july-lead" id="julyLead">The October date is being set now, and registration opens right here as soon as it's announced. Free, first come, first served, and only one client in the studio at a time. Read the rules before you book.</p>
+        <h2 class="july-big">OTAAT is back<br><em class="ser">January 29.</em></h2>
+        <p class="july-lead" id="julyLead">Friday, January 29. Registration is open right here. Free, first come, first served, and only one client in the studio at a time. Read the rules before you book.</p>
         <div class="hero-cta">
           <a href="#register" class="btn btn--solid" data-cursor="link" data-track="otaat_book_jump">Registration details</a>
           <a href="#ritual" class="btn btn--ghost" data-cursor="link">Read the rules first</a>
@@ -272,7 +272,7 @@
 
       <div class="register reveal" id="register">
         <div class="register-head">
-          <div class="sidx mono">Registration · October date TBA</div>
+          <div class="sidx mono">Registration · Friday, January 29</div>
           <h3 class="artists-title">Save your seat.</h3>
           <p class="slead">One number or date, up to 10 characters, typewriter style. Spots are limited, and when they're gone the next date drops on <a href="https://instagram.com/nicktylertattoo" target="_blank" rel="noopener" data-cursor="link">@nicktylertattoo</a>.</p>
         </div>
@@ -286,7 +286,7 @@
             loading="eager"></iframe>
           <div class="calgate" id="calgate" role="status" aria-live="polite" hidden>
             <div class="sidx mono">Registration opens</div>
-            <div class="calgate__big">Tonight at 9 PM</div>
+            <div class="calgate__big">Thursday, Jan 28 at 8&nbsp;PM</div>
             <div class="calgate__count" id="calgateCount" aria-hidden="true">00:00:00</div>
             <p class="calgate__note">The calendar unlocks right here when the clock hits zero. No refresh needed.</p>
           </div>
@@ -300,13 +300,14 @@
         /* DATE_TBA: set true between events. Covers the calendar with a
            "date coming" panel and no countdown. When the next date is set,
            flip to false and point OPEN at the moment registration unlocks. */
-        var DATE_TBA = true;
-        var OPEN = Date.UTC(2026, 8, 27, 1, 0, 0); /* Sat 9/26, 9:00 PM Eastern */
+        var DATE_TBA = false;
+        var OPEN = Date.UTC(2027, 0, 29, 1, 0, 0); /* Thu 1/28/2027, 8:00 PM Eastern, the night before the Fri 1/29 event */
+        var OPEN_DAY = 'Thursday, Jan 28 at 8\u00a0PM', OPEN_LONG = 'Thursday, January 28 at 8\u00a0PM', OPEN_TIME = '8\u00a0PM';
         var gate = document.getElementById('calgate');
         var cal = document.getElementById('booking-rgKHk0r5QQ5pl7hhUs4r');
         var count = document.getElementById('calgateCount');
         if (DATE_TBA){
-          gate.querySelector('.calgate__big').textContent = 'October date coming soon';
+          gate.querySelector('.calgate__big').textContent = 'Next date coming soon';
           gate.querySelector('.calgate__note').innerHTML = 'The date drops on <a href="https://instagram.com/nicktylertattoo" target="_blank" rel="noopener">@nicktylertattoo</a> first. The calendar opens right here once it\'s set.';
           count.hidden = true;
           gate.hidden = false;
@@ -317,7 +318,11 @@
         if (Date.now() >= OPEN) return;
         var lead = document.getElementById('julyLead');
         var openLead = lead ? lead.textContent : '';
-        if (lead) lead.textContent = 'Registration opens tonight at 9 PM, right here on this page. Free, first come, first served, and only one client in the studio at a time. Read the rules before you book.';
+        /* "tonight" only on the day itself, Eastern time; before that, the date */
+        var et = function(ms){ return new Date(ms).toLocaleDateString('en-US', {timeZone: 'America/New_York'}); };
+        var today = et(Date.now()) === et(OPEN);
+        gate.querySelector('.calgate__big').textContent = today ? 'Tonight at ' + OPEN_TIME : OPEN_DAY;
+        if (lead) lead.textContent = 'Registration opens ' + (today ? 'tonight at ' + OPEN_TIME : OPEN_LONG) + ', right here on this page. Free, first come, first served, and only one client in the studio at a time. Read the rules before you book.';
         gate.hidden = false;
         cal.setAttribute('inert', '');
         cal.setAttribute('aria-hidden', 'true');
@@ -332,8 +337,8 @@
             if (lead) lead.textContent = openLead;
             return;
           }
-          var s = Math.floor(left / 1000);
-          count.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
+          var s = Math.floor(left / 1000), d = Math.floor(s / 86400);
+          count.textContent = (d ? d + 'd ' : '') + pad(Math.floor(s % 86400 / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
         }
         var timer = setInterval(tick, 1000);
         tick();
@@ -401,7 +406,7 @@
         <a href="https://www.instagram.com/p/DU_-eqjAVF3/" target="_blank" rel="noopener" class="foot-big" data-cursor="view" data-track="wall_post_foot">Add your message on the post<span aria-hidden="true"> ↗</span></a>
       </div>
       <div class="foot-cols mono">
-        <div><b>The event</b><p>Free recovery tattoos · monthly<br>Numbers &amp; dates · typewriter style<br>Back in October</p></div>
+        <div><b>The event</b><p>Free recovery tattoos · monthly<br>Numbers &amp; dates · typewriter style<br>Next: Friday, January 29</p></div>
         <div><b>The studio</b><p>Private studio · Selden, NY<br>Suffolk County · Long Island<br>One client at a time, always</p></div>
         <div><b>Find us</b><p><a href="https://instagram.com/nicktylertattoo" data-cursor="link">@nicktylertattoo</a><br><a href="https://nicktylertattoo.com" data-cursor="link">nicktylertattoo.com</a></p></div>
         <div><b>Need help now</b><p>Call or text <a href="tel:988" data-cursor="link">988</a> · 24/7<br>SAMHSA <a href="tel:18006624357" data-cursor="link">1-800-662-HELP</a></p></div>

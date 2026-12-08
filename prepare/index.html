@@ -20,25 +20,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261208">
 <script src="/assets/js/config.js"></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
 <style>
 .util-hero{max-width:1280px;margin:0 auto;padding-top:clamp(120px,16vw,180px)}
 .util-hero .slead{max-width:56ch}
-.hero-meta{display:flex;flex-wrap:wrap;gap:18px 30px;margin-top:26px;font-size:.72rem;letter-spacing:.06em;color:var(--bone-dim)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px 30px;margin-top:26px;font-size:max(.72rem, var(--fs-min, 0px));letter-spacing:.06em;color:var(--bone-dim)}
 .band{max-width:1280px;margin:0 auto;border-top:1px solid var(--line)}
 .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
 @media(max-width:900px){.pcards{grid-template-columns:1fr}}
 .pcard{background:var(--surface);border:1px solid var(--line);padding:26px 24px}
-.pcard__k{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.pcard__t{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+.pcard__k{display:block;font-family:var(--mono);font-size:max(.62rem, var(--fs-min, 0px));letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.pcard__t{font-weight:700;font-size:max(1.25rem, var(--fs-min, 0px));letter-spacing:-.02em;line-height:1.2}
 .ck{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:18px}
-.ck li{position:relative;padding-left:26px;color:var(--bone-dim);font-size:.95rem}
+.ck li{position:relative;padding-left:26px;color:var(--bone-dim);font-size:max(.95rem, var(--fs-min, 0px))}
 .ck li::before{content:"\2713";position:absolute;left:0;color:var(--gold);font-family:var(--mono)}
 .during{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:34px}
 @media(max-width:900px){.during{grid-template-columns:1fr}}
-.during h3{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:6px}
+.during h3{font-weight:700;font-size:max(1.25rem, var(--fs-min, 0px));letter-spacing:-.02em;margin-bottom:6px}
 .during p{color:var(--bone-dim);margin-bottom:16px}
 .consent-band{text-align:center}
 .consent-band .slead{margin-left:auto;margin-right:auto}

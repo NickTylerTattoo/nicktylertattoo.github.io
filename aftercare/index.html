@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261208">
 <script src="/assets/js/config.js"></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
 <style>
@@ -29,18 +29,18 @@
 .band{max-width:1280px;margin:0 auto;border-top:1px solid var(--line)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:34px}
 @media(max-width:900px){.split{grid-template-columns:1fr}}
-.split h3{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:6px}
+.split h3{font-weight:700;font-size:max(1.25rem, var(--fs-min, 0px));letter-spacing:-.02em;margin-bottom:6px}
 .split p{color:var(--bone-dim);margin-bottom:16px}
 .ck{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.ck li{position:relative;padding-left:26px;color:var(--bone-dim);font-size:.95rem}
+.ck li{position:relative;padding-left:26px;color:var(--bone-dim);font-size:max(.95rem, var(--fs-min, 0px))}
 .ck li::before{content:"\2713";position:absolute;left:0;color:var(--gold);font-family:var(--mono)}
 .ck--x li::before{content:"\00d7"}
-.callout{border:1px solid var(--gold);background:var(--surface);padding:20px 24px;margin-top:26px;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.callout{border:1px solid var(--gold);background:var(--surface);padding:20px 24px;margin-top:26px;font-family:var(--mono);font-size:max(.78rem, var(--fs-min, 0px));letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .wkcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
 @media(max-width:900px){.wkcards{grid-template-columns:1fr}}
 .wkcard{background:var(--surface);border:1px solid var(--line);padding:26px 24px}
-.wkcard__k{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.wkcard p{color:var(--bone-dim);font-size:.95rem}
+.wkcard__k{display:block;font-family:var(--mono);font-size:max(.62rem, var(--fs-min, 0px));letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.wkcard p{color:var(--bone-dim);font-size:max(.95rem, var(--fs-min, 0px))}
 .docnote{margin-top:34px;color:var(--bone-dim);max-width:60ch}
 .docnote b{color:var(--bone);font-weight:500}
 </style>

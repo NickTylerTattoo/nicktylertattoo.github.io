@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--champ);outline-offset:3px}
 
-.mono{font-family:var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.mono{font-family:var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:max(13px, var(--fs-min, 0px))}
 /* Accent word in a headline. Was Cormorant italic; the light serif read thin
    next to Space Grotesk 700, so the accent is carried by colour alone and
    inherits the headline's face and weight. */
@@ -61,12 +61,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   backdrop-filter:blur(6px);
 }
 .nav-logo{display:flex;align-items:center;gap:10px}
-.nav-logo__txt{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.nav-logo__txt{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:max(12px, var(--fs-min, 0px))}
 .nav-links{display:flex;align-items:center;gap:26px}
-.nav-link{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--bone-dim);transition:color .3s var(--ease)}
+.nav-link{font-size:max(12px, var(--fs-min, 0px));letter-spacing:.11em;text-transform:uppercase;color:var(--bone-dim);transition:color .3s var(--ease)}
 .nav-link:hover{color:var(--champ)}
 .nav-cta{
-  font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.09em;text-transform:uppercase;
   border:1px solid var(--line-2);padding:9px 16px;color:var(--champ);
   transition:background .35s var(--ease),color .35s var(--ease);
 }
@@ -103,19 +103,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wm{
   font-weight:700;line-height:.86;letter-spacing:-.03em;
   text-transform:uppercase;
-  font-size:clamp(46px,13vw,200px);text-wrap:balance;
+  font-size:max(clamp(46px,13vw,200px), var(--fs-min, 0px));text-wrap:balance;
   white-space:nowrap;
 }
 .hero-sub{
-  font-family:var(--mono);font-size:14px;letter-spacing:.11em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(14px, var(--fs-min, 0px));letter-spacing:.11em;text-transform:uppercase;
   color:var(--bone-dim);line-height:1.7;
 }
-.hero-line{max-width:36ch;color:var(--bone-dim);font-size:clamp(15px,1.7vw,18px);text-wrap:balance}
+.hero-line{max-width:36ch;color:var(--bone-dim);font-size:max(clamp(15px,1.7vw,18px), var(--fs-min, 0px));text-wrap:balance}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:4px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;color:var(--bone-faint)}
 
 .btn{
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.1em;text-transform:uppercase;
   padding:14px 26px;border:1px solid var(--line-2);
   transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
 }
@@ -127,7 +127,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scrollcue{
   position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:1;
   display:flex;flex-direction:column;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.14em;text-transform:uppercase;
   color:var(--bone-dim);
 }
 .scrollcue__line{width:1px;height:34px;background:linear-gradient(var(--champ),transparent)}
@@ -135,8 +135,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- section furniture ---------- */
 .sec{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .sidx{color:var(--champ);margin-bottom:14px}
-.stitle{font-size:clamp(28px,4.4vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
-.slead{margin-top:16px;max-width:52ch;color:var(--bone-dim);font-size:clamp(15px,1.6vw,17px)}
+.stitle{font-size:max(clamp(28px,4.4vw,52px), var(--fs-min, 0px));font-weight:500;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+.slead{margin-top:16px;max-width:52ch;color:var(--bone-dim);font-size:max(clamp(15px,1.6vw,17px), var(--fs-min, 0px))}
 
 /* ---------- doors (ruled ledger rows) ---------- */
 .doors{border-top:1px solid var(--line)}
@@ -157,11 +157,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .door-mark{width:56px;height:56px;color:var(--champ);opacity:.62;transition:opacity .45s var(--ease),transform .6s var(--ease)}
 .door:hover .door-mark{opacity:1;transform:rotate(30deg)}
 .door-body{display:flex;flex-direction:column;gap:7px;min-width:0}
-.door-name{font-size:clamp(21px,2.9vw,34px);font-weight:500;letter-spacing:-.015em;line-height:1.1}
-.door-desc{color:var(--bone-dim);font-size:15px;max-width:46ch}
-.door-tag{color:var(--champ);font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.door-name{font-size:max(clamp(21px,2.9vw,34px), var(--fs-min, 0px));font-weight:500;letter-spacing:-.015em;line-height:1.1}
+.door-desc{color:var(--bone-dim);font-size:max(15px, var(--fs-min, 0px));max-width:46ch}
+.door-tag{color:var(--champ);font-family:var(--mono);font-size:max(10px, var(--fs-min, 0px));letter-spacing:.13em;text-transform:uppercase}
 .door-go{
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.1em;text-transform:uppercase;
   color:var(--champ);white-space:nowrap;
   transition:transform .45s var(--ease);
 }
@@ -175,20 +175,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- proof ---------- */
 .proof{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
 @media(max-width:820px){.proof{grid-template-columns:1fr}}
-.proof-bio{color:var(--bone-dim);font-size:clamp(15px,1.7vw,18px);max-width:56ch}
+.proof-bio{color:var(--bone-dim);font-size:max(clamp(15px,1.7vw,18px), var(--fs-min, 0px));max-width:56ch}
 .greview{
   display:flex;align-items:center;gap:16px;
   border:1px solid var(--line);padding:22px 24px;
   transition:border-color .4s var(--ease),background .4s var(--ease);
 }
 .greview:hover{border-color:var(--line-2);background:rgba(184,169,138,.04)}
-.greview__rate{font-size:38px;font-weight:500;color:var(--champ);line-height:1;font-variant-numeric:tabular-nums}
-.greview__stars{color:var(--champ);letter-spacing:.12em;font-size:13px}
-.greview__txt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--bone-dim);line-height:1.7}
+.greview__rate{font-size:max(38px, var(--fs-min, 0px));font-weight:500;color:var(--champ);line-height:1;font-variant-numeric:tabular-nums}
+.greview__stars{color:var(--champ);letter-spacing:.12em;font-size:max(13px, var(--fs-min, 0px))}
+.greview__txt{font-family:var(--mono);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.06em;color:var(--bone-dim);line-height:1.7}
 
 /* ---------- marquee ---------- */
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding:15px 0}
-.marquee__track{display:flex;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-dim)}
+.marquee__track{display:flex;white-space:nowrap;font-family:var(--mono);font-size:max(12px, var(--fs-min, 0px));letter-spacing:.16em;text-transform:uppercase;color:var(--bone-dim)}
 .marquee__track span{padding-right:0}
 .marquee__track i{color:var(--champ);font-style:normal;padding:0 22px}
 
@@ -200,13 +200,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip:hover img{transform:scale(1.045);filter:none}
 .chip__meta{
   position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;gap:8px;
-  padding:9px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+  padding:9px 11px;font-family:var(--mono);font-size:max(10px, var(--fs-min, 0px));letter-spacing:.06em;
   background:linear-gradient(to top,rgba(10,10,11,.92),rgba(10,10,11,0));
 }
 .chip__no{color:var(--champ)}
 .chip__px{font-variant-numeric:tabular-nums;color:var(--bone-dim)}
 .chip__flag{
-  position:absolute;top:9px;left:9px;font-family:var(--mono);font-size:9px;letter-spacing:.11em;
+  position:absolute;top:9px;left:9px;font-family:var(--mono);font-size:max(9px, var(--fs-min, 0px));letter-spacing:.11em;
   text-transform:uppercase;padding:3px 7px;border:1px solid var(--line-2);color:var(--champ);
   background:rgba(10,10,11,.72);
 }
@@ -216,14 +216,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--line);padding:clamp(56px,7vw,88px) 0 34px}
 .foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:32px;color:var(--bone-dim)}
-.foot-cols b{display:block;color:var(--champ);margin-bottom:9px;font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
-.foot-cols p{font-size:14px;line-height:1.8}   /* not 15: uppercase mono at 15 split '$250–'/'$1,200' at 375 and 'Jul–'/'Sep 2026' at 1280 */
+.foot-cols b{display:block;color:var(--champ);margin-bottom:9px;font-family:var(--mono);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.13em;text-transform:uppercase}
+.foot-cols p{font-size:max(14px, var(--fs-min, 0px));line-height:1.8}   /* not 15: uppercase mono at 15 split '$250–'/'$1,200' at 375 and 'Jul–'/'Sep 2026' at 1280 */
 .foot-base{
   display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--bone-faint);
   /* pinned at 12px rather than inheriting the 13px .mono: at 13 the tagline
      needed 351px in a 350px column on a 390 phone and wrapped mid-phrase */
-  font-size:12px;
+  font-size:max(12px, var(--fs-min, 0px));
 }
 
 /* ---------- reveal ---------- */
@@ -252,7 +252,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:radial-gradient(ellipse at center,
     rgba(10,10,11,.80) 0%, rgba(10,10,11,.66) 38%, rgba(10,10,11,.28) 62%, rgba(10,10,11,0) 80%);
 }
-.splash .wm{font-size:clamp(44px,13vw,190px)}
+.splash .wm{font-size:max(clamp(44px,13vw,190px), var(--fs-min, 0px))}
 .splash .hero-sub{margin-top:2px}
 /* ---------- the four doors ----------
    The complaint was "text in boxes". Judged with motion off first, because that
@@ -281,7 +281,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .quad-cell:hover{background:rgba(184,169,138,.05)}
 .quad-cell .door-mark{width:40px;height:40px;margin-bottom:2px;transition:opacity .5s var(--ease),transform .7s var(--ease)}
 .quad-cell:hover .door-mark,.quad-cell:focus-visible .door-mark{opacity:1;transform:rotate(30deg)}
-.quad-name{font-size:clamp(16px,1.7vw,21px);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+.quad-name{font-size:max(clamp(16px,1.7vw,21px), var(--fs-min, 0px));font-weight:500;letter-spacing:-.01em;line-height:1.15}
 .quad-tag{color:var(--bone-faint);margin-bottom:6px}   /* + the 9px gap = 15px above the button */
 /* the button */
 .quad-go{
@@ -292,7 +292,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:transparent;
   transition:border-color .45s var(--ease),background-color .45s var(--ease),color .45s var(--ease);
 }
-.quad-arr{display:inline-block;font-size:13px;line-height:1;color:var(--champ-lift);transition:transform .45s var(--ease)}
+.quad-arr{display:inline-block;font-size:max(13px, var(--fs-min, 0px));line-height:1;color:var(--champ-lift);transition:transform .45s var(--ease)}
 .quad-cell:hover .quad-go,.quad-cell:focus-visible .quad-go{border-color:var(--champ);background:rgba(184,169,138,.10);color:var(--champ-lift)}
 .quad-cell:active .quad-go{border-color:var(--champ-lift);background:rgba(184,169,138,.18)}
 .quad-cell:hover .quad-arr{transform:translateX(4px)}
@@ -307,20 +307,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    mandala; the grid keeps them on one screen and clear of it. */
 /* 4-col but narrow: at 13px the 19-char OTAAT tag is 171px against a 159–170px
    cell inner between 861 and 930, and wrapped with the middot orphaned. */
-@media(min-width:861px) and (max-width:930px){.quad-tag{font-size:12px;letter-spacing:.06em}}
+@media(min-width:861px) and (max-width:930px){.quad-tag{font-size:max(12px, var(--fs-min, 0px));letter-spacing:.06em}}
 
 @media(max-width:460px){
   .quad{grid-template-columns:repeat(2,1fr)}
   .quad-cell{padding:18px 12px;gap:7px}
   .quad-cell .door-mark{width:32px;height:32px}
-  .quad-name{font-size:16px;line-height:1.22;text-wrap:balance}
+  .quad-name{font-size:max(16px, var(--fs-min, 0px));line-height:1.22;text-wrap:balance}
   /* Tracking 0 and 12px side padding, measured not eyeballed: the 19-char OTAAT
      tag is 140px untracked at 12px; the cell inner is 143px at 375 and 150px at
      390 with 12px padding. Under 14px padding and any tracking it wrapped there.
      At 320 the cell is 115px and the tag wrapped under the old CSS too. */
-  .quad-tag{font-size:12px;letter-spacing:0;line-height:1.4}
-  .quad-go{font-size:12px;letter-spacing:.04em;padding:10px 12px;gap:6px;min-height:38px}
-  .quad-arr{font-size:12px}
+  .quad-tag{font-size:max(12px, var(--fs-min, 0px));letter-spacing:0;line-height:1.4}
+  .quad-go{font-size:max(12px, var(--fs-min, 0px));letter-spacing:.04em;padding:10px 12px;gap:6px;min-height:38px}
+  .quad-arr{font-size:max(12px, var(--fs-min, 0px))}
 }
 
 /* Durations are zeroed by the reduce-motion blanket below; body.still is a
@@ -375,7 +375,7 @@ body.still .quad-cell:hover .door-mark,body.still .quad-cell:focus-visible .door
    rather than as a pasted-in widget. */
 .ig{margin-bottom:clamp(30px,4vw,52px)}
 .ig__handle{
-  font-size:clamp(26px,4vw,46px);font-weight:500;letter-spacing:-.02em;line-height:1.06;
+  font-size:max(clamp(26px,4vw,46px), var(--fs-min, 0px));font-weight:500;letter-spacing:-.02em;line-height:1.06;
   display:flex;align-items:center;gap:.26em;flex-wrap:wrap;
 }
 /* Instagram sizes its badge near 1:1 with the username because that sits at
@@ -434,14 +434,14 @@ body.still .ig__piclink::before{animation:none}
 .ig__stats{display:flex;align-items:center;gap:clamp(20px,3.4vw,48px);flex:1 1 auto;min-width:0}
 .ig__stat{display:flex;flex-direction:column;gap:5px}
 .ig__n{
-  font-size:clamp(21px,2.6vw,30px);font-weight:500;color:var(--bone);
+  font-size:max(clamp(21px,2.6vw,30px), var(--fs-min, 0px));font-weight:500;color:var(--bone);
   line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
 }
-.ig__l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-faint)}
+.ig__l{font-size:max(11px, var(--fs-min, 0px));letter-spacing:.12em;text-transform:uppercase;color:var(--bone-faint)}
 .ig__follow{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
   background:var(--champ);color:var(--ink);border:1px solid var(--champ);
-  padding:.95em 1.5em;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  padding:.95em 1.5em;font-size:max(11px, var(--fs-min, 0px));letter-spacing:.12em;text-transform:uppercase;
   transition:background .35s var(--ease),border-color .35s var(--ease);
 }
 .ig__follow:hover{background:var(--champ-lift);border-color:var(--champ-lift)}
@@ -473,12 +473,12 @@ body.still .ig__piclink::before{animation:none}
 }
 .award__medal{width:clamp(50px,5.8vw,72px);height:auto;color:var(--champ);flex:0 0 auto}
 .award__body{min-width:0}
-.award__rank{color:var(--champ);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.award__rank{color:var(--champ);font-size:max(12px, var(--fs-min, 0px));letter-spacing:.2em;text-transform:uppercase}
 .award__name{
-  margin-top:7px;font-size:clamp(19px,2.5vw,30px);font-weight:500;
+  margin-top:7px;font-size:max(clamp(19px,2.5vw,30px), var(--fs-min, 0px));font-weight:500;
   letter-spacing:-.018em;line-height:1.14;text-wrap:balance;
 }
-.award__by{margin-top:9px;color:var(--bone-faint);font-size:12px;letter-spacing:.08em}
+.award__by{margin-top:9px;color:var(--bone-faint);font-size:max(12px, var(--fs-min, 0px));letter-spacing:.08em}
 .award__by a{color:var(--champ);border-bottom:1px solid var(--line-2);transition:border-color .35s var(--ease)}
 .award__by a:hover{border-bottom-color:var(--champ)}
 /* one slow pass of light every several seconds. The only thing on the page that
@@ -500,12 +500,12 @@ body.still .ig__piclink::before{animation:none}
   padding-bottom:clamp(15px,1.9vw,21px);border-bottom:1px solid var(--line);
 }
 .rate__num{
-  font-size:clamp(30px,4.2vw,48px);font-weight:500;color:var(--champ);
+  font-size:max(clamp(30px,4.2vw,48px), var(--fs-min, 0px));font-weight:500;color:var(--champ);
   line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
 }
-.rate__stars{display:inline-flex;gap:3px;font-size:clamp(13px,1.5vw,17px)}
+.rate__stars{display:inline-flex;gap:3px;font-size:max(clamp(13px,1.5vw,17px), var(--fs-min, 0px))}
 .rate__stars i{font-style:normal;color:var(--champ);opacity:0;transform:scale(.5) rotate(-20deg)}
-.rate__say{color:var(--bone-dim);font-size:clamp(15px,1.6vw,17px)}
+.rate__say{color:var(--bone-dim);font-size:max(clamp(15px,1.6vw,17px), var(--fs-min, 0px))}
 
 /* Motion is driven off the block's own reveal, so nothing moves until the
    section is actually on screen: five stars land in sequence. --i sets each
@@ -543,22 +543,22 @@ body.still .ig__piclink::before{animation:none}
   transition:border-color .45s var(--ease),background .45s var(--ease);
 }
 .rcard:hover{border-color:var(--line-2);background:var(--panel-2)}
-.rcard__q{color:var(--bone-dim);font-size:15.5px;line-height:1.62;flex:1}
+.rcard__q{color:var(--bone-dim);font-size:max(15.5px, var(--fs-min, 0px));line-height:1.62;flex:1}
 .rcard__foot{
   display:flex;align-items:flex-end;justify-content:space-between;
   gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);
 }
 .rcard__who{display:flex;flex-direction:column;gap:4px;min-width:0}
-.rcard__name{color:var(--bone);font-size:14px;letter-spacing:-.01em}
+.rcard__name{color:var(--bone);font-size:max(14px, var(--fs-min, 0px));letter-spacing:-.01em}
 /* Kept for the review dates, which are not on these cards yet: the only place
    they exist is Google itself, and the copies on the Manus page are hardcoded
    "N months ago" strings with no anchor date, so there is nothing here to
    derive a real date from. Add a .rcard__date span under the name and it lands
    correctly. */
-.rcard__date{color:var(--bone-faint);font-size:11px;letter-spacing:.08em}
+.rcard__date{color:var(--bone-faint);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.08em}
 .rcard__src{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .rcard__g{width:14px;height:14px;flex:0 0 auto}
-.rcard__ok{color:var(--bone-faint);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.rcard__ok{color:var(--bone-faint);font-size:max(10.5px, var(--fs-min, 0px));letter-spacing:.1em;text-transform:uppercase}
 
 /* Both still mode and reduced-motion want this parked. Without these the
    stars would sit at opacity:0 forever in a screenshot, because their reveal
@@ -592,17 +592,17 @@ body.still .rate__stars i{opacity:1;transform:none;animation:none}
    rather than the hairline rows, because a row per style would run the rail
    twice as long for half the information. */
 .styles{border-top:1px solid var(--line);padding-top:clamp(15px,1.9vw,19px)}
-.styles__k{color:var(--champ);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:13px}
+.styles__k{color:var(--champ);font-size:max(11px, var(--fs-min, 0px));letter-spacing:.1em;text-transform:uppercase;margin-bottom:13px}
 .styles__list{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .styles__list li{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(11.5px, var(--fs-min, 0px));letter-spacing:.08em;text-transform:uppercase;
   color:var(--bone-dim);padding:.66em .92em;
   border:1px solid var(--line);border-radius:999px;
   transition:border-color .4s var(--ease),color .4s var(--ease);
 }
 .styles__list li:hover{border-color:var(--champ);color:var(--bone)}
 
-.bio__p{color:var(--bone-dim);font-size:clamp(16px,1.65vw,18px);line-height:1.78;max-width:62ch}
+.bio__p{color:var(--bone-dim);font-size:max(clamp(16px,1.65vw,18px), var(--fs-min, 0px));line-height:1.78;max-width:62ch}
 .bio__p + .bio__p{margin-top:17px}
 .bio__link{
   color:var(--champ);border-bottom:1px solid var(--line-2);
@@ -613,7 +613,7 @@ body.still .rate__stars i{opacity:1;transform:none;animation:none}
 /* their words */
 .said{margin-top:clamp(46px,6vw,80px)}
 .said__title{
-  font-size:clamp(32px,5.5vw,60px);font-weight:500;
+  font-size:max(clamp(32px,5.5vw,60px), var(--fs-min, 0px));font-weight:500;
   letter-spacing:-.02em;line-height:1.04;text-wrap:balance;
 }
 
@@ -628,10 +628,10 @@ body.still .rate__stars i{opacity:1;transform:none;animation:none}
   transition:border-color .45s var(--ease),background .45s var(--ease);
 }
 .rev:hover{border-color:var(--line-2);background:var(--panel-2)}
-.rev__q{color:var(--bone-dim);font-size:15px;line-height:1.68}
+.rev__q{color:var(--bone-dim);font-size:max(15px, var(--fs-min, 0px));line-height:1.68}
 .rev__by{
   display:block;margin-top:16px;font-style:normal;
-  color:var(--bone-faint);font-size:10px;letter-spacing:.1em;
+  color:var(--bone-faint);font-size:max(10px, var(--fs-min, 0px));letter-spacing:.1em;
 }
 
 .rev--lead{
@@ -641,7 +641,7 @@ body.still .rate__stars i{opacity:1;transform:none;animation:none}
 .rev--lead:hover{border-color:var(--champ);background:var(--panel-2)}
 /* sized for a long spotlight: a 90-word quote at 29px runs off the screen */
 .rev--lead .rev__q{
-  color:var(--bone);font-size:clamp(17px,1.9vw,23px);font-weight:400;
+  color:var(--bone);font-size:max(clamp(17px,1.9vw,23px), var(--fs-min, 0px));font-weight:400;
   letter-spacing:-.014em;line-height:1.42;max-width:54ch;text-wrap:pretty;
 }
 .rev--lead .rev__q + .rev__q{margin-top:clamp(12px,1.4vw,17px)}
@@ -668,7 +668,7 @@ body.still .rate__stars i{opacity:1;transform:none;animation:none}
   transition:border-color .45s var(--ease),background .45s var(--ease);
 }
 .allrev:hover{border-color:var(--champ);background:rgba(184,169,138,.05)}
-.allrev__txt{font-size:clamp(16px,1.8vw,19px);font-weight:500;letter-spacing:-.01em}
+.allrev__txt{font-size:max(clamp(16px,1.8vw,19px), var(--fs-min, 0px));font-weight:500;letter-spacing:-.01em}
 .allrev__go{color:var(--champ);white-space:nowrap;transition:transform .45s var(--ease)}
 .allrev:hover .allrev__go{transform:translateX(6px)}
 @media(max-width:900px){.allrev{min-height:44px}}
@@ -688,11 +688,11 @@ body.still .rate__stars i{opacity:1;transform:none;animation:none}
 .gift:hover{border-color:var(--champ);background:var(--panel-2)}
 .gift__body{display:flex;flex-direction:column;min-width:0}
 .gift__idx{color:var(--champ);margin-bottom:11px}
-.gift__name{font-size:clamp(20px,2.6vw,30px);font-weight:500;letter-spacing:-.015em;line-height:1.14}
-.gift__desc{margin-top:8px;color:var(--bone-dim);font-size:16px;max-width:46ch;text-wrap:balance}
+.gift__name{font-size:max(clamp(20px,2.6vw,30px), var(--fs-min, 0px));font-weight:500;letter-spacing:-.015em;line-height:1.14}
+.gift__desc{margin-top:8px;color:var(--bone-dim);font-size:max(16px, var(--fs-min, 0px));max-width:46ch;text-wrap:balance}
 .gift__go{
   color:var(--champ);white-space:nowrap;
-  font-size:13px;letter-spacing:.1em;
+  font-size:max(13px, var(--fs-min, 0px));letter-spacing:.1em;
   transition:transform .45s var(--ease);
 }
 .gift:hover .gift__go{transform:translateX(6px)}
@@ -700,3 +700,66 @@ body.still .rate__stars i{opacity:1;transform:none;animation:none}
   .gift{grid-template-columns:1fr;gap:16px}
   .gift__go{justify-self:start}
 }
+
+/* ---------- holiday gift card marquee (Dec 2026) ----------
+   Champagne band above the splash. Ink on #B8A98A is about 9:1. The splash
+   gives up the band's 40px so the doors stay on the first screen; when the
+   band removes itself after Dec 24 the plain .splash rule takes over again. */
+.gm{position:relative;z-index:5;display:block;height:40px;overflow:hidden;background:var(--champ);color:var(--ink);text-decoration:none;transition:background-color .35s var(--ease)}
+.gm:hover{background:var(--champ-lift)}
+.gm:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.gm__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.gm__track{display:flex;width:max-content;height:100%;align-items:center;animation:gm-run 56s linear infinite}
+.gm__set{display:flex;align-items:center;flex:none;padding-left:18px}
+.gm__set i:last-child{padding-right:0}
+.gm__set span,.gm__set i{font-family:var(--mono);font-size:max(13px, var(--fs-min, 0px));letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;font-style:normal;line-height:1}
+.gm__set i{padding:0 18px;opacity:.42}
+.gm__go{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.gm:hover .gm__track,.gm:focus-visible .gm__track{animation-play-state:paused}
+@keyframes gm-run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.gm__track{animation:none}}
+body.still .gm__track{animation:none}
+.gm + .splash{min-height:calc(100svh - 40px)}
+
+/* ---------- three doors (Dec 2026) ----------
+   Private Events came off the home page, so the row is three doors and
+   each one is bigger: wider cells, a larger mark, name, tag and button.
+   Phones get full-width rows (mark, name and tag, button) instead of a
+   grid, which is shorter than the old 2x2 and keeps every tap target wide. */
+.quad-copy{display:flex;flex-direction:column;gap:9px;min-width:0}
+.quad--3{grid-template-columns:repeat(3,1fr)}
+.quad--3 .quad-cell{gap:14px;padding:clamp(26px,3.4vh,40px) clamp(20px,2.6vw,36px)}
+.quad--3 .quad-cell .door-mark{width:52px;height:52px}
+.quad--3 .quad-name{font-size:max(clamp(20px,2.1vw,28px), var(--fs-min, 0px));line-height:1.15}
+.quad--3 .quad-tag{font-size:max(14px, var(--fs-min, 0px));letter-spacing:.06em}
+.quad--3 .quad-go{min-height:46px;padding:14px 18px 14px 20px;font-size:max(14px, var(--fs-min, 0px));gap:9px}
+.quad--3 .quad-arr{font-size:max(14px, var(--fs-min, 0px))}
+@media(max-width:860px){
+  .quad--3{grid-template-columns:repeat(3,1fr)}
+  .quad--3 .quad-cell:nth-child(3){border-top:0}
+  .quad--3 .quad-cell:nth-child(odd){border-left:1px solid var(--line)}
+  .quad--3 .quad-cell:first-child{border-left:0}
+  .quad--3 .quad-cell{padding:26px 18px}
+  .quad--3 .quad-tag{letter-spacing:0}
+}
+@media(max-width:699px){
+  .quad--3{grid-template-columns:1fr}
+  .quad--3 .quad-cell,.quad--3 .quad-cell:nth-child(odd){flex-direction:row;align-items:center;gap:14px;padding:17px 2px;border-left:0;border-top:1px solid var(--line)}
+  .quad--3 .quad-cell:first-child{border-top:0}
+  .quad--3 .quad-cell .door-mark{width:36px;height:36px;flex:none;margin:0}
+  .quad--3 .quad-copy{flex:1;gap:5px}
+  .quad--3 .quad-name{font-size:max(19px, var(--fs-min, 0px));line-height:1.2;text-wrap:balance}
+  .quad--3 .quad-tag{font-size:max(13px, var(--fs-min, 0px));letter-spacing:0;line-height:1.35;margin:0}
+  .quad--3 .quad-go{flex:none;align-self:center;margin:0;min-height:44px;padding:12px 13px;font-size:max(13px, var(--fs-min, 0px));letter-spacing:.04em;gap:6px}
+  .quad--3 .quad-arr{font-size:max(13px, var(--fs-min, 0px))}
+}
+
+/* ---------- review count ---------- */
+.rate__count{font-weight:700;color:var(--bone)}
+
+/* ---------- footer links read as links ---------- */
+.foot a{color:var(--champ);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(184,169,138,.5);text-underline-offset:.28em;transition:color .3s var(--ease),text-decoration-color .3s var(--ease)}
+.foot a:hover,.foot a:focus-visible{color:var(--champ-lift);text-decoration-color:currentColor}
+
+/* phone type floor */
+@media (max-width:760px){:root{--fs-min:13px}}

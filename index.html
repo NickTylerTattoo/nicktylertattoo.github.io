@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="ntt-page" content="home">
 <title>Nick Tyler Tattoo · Fine line &amp; ornamental tattooing, Long Island NY</title>
-<meta name="description" content="Fine line, ornamental, floral, blackwork and geometric tattooing by appointment on Long Island, New York. Claim a one-of-one flash design, start a custom request, book a private wedding or bachelorette event, or join One Tattoo At A Time.">
+<meta name="description" content="Fine line, ornamental, floral, blackwork and geometric tattooing by appointment on Long Island, New York. Claim a one-of-one flash design, start a custom request, or join One Tattoo At A Time.">
 <link rel="canonical" href="https://nicktylertattoo.com/">
 <meta name="theme-color" content="#0A0A0B">
 <meta property="og:title" content="Nick Tyler Tattoo · Long Island, NY">
-<meta property="og:description" content="Fine line and ornamental tattooing by appointment. Four ways in: the collection, custom work, private events, and One Tattoo At A Time.">
+<meta property="og:description" content="Fine line and ornamental tattooing by appointment. Three ways in: the collection, custom work, and One Tattoo At A Time.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nicktylertattoo.com/">
 <!-- Without an og:image, Instagram and Facebook fall back to the first real
@@ -26,7 +26,7 @@
 <meta property="og:site_name" content="Nick Tyler Tattoo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nick Tyler Tattoo · Long Island, NY">
-<meta name="twitter:description" content="Fine line and ornamental tattooing by appointment. Four ways in: the collection, custom work, private events, and One Tattoo At A Time.">
+<meta name="twitter:description" content="Fine line and ornamental tattooing by appointment. Three ways in: the collection, custom work, and One Tattoo At A Time.">
 <meta name="twitter:image" content="https://nicktylertattoo.com/assets/og-card.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/drop.css?v=20260811a">
+<link rel="stylesheet" href="assets/css/drop.css?v=20261208a">
 <script src="/assets/js/config.js?v=20261021"></script>
 <script src="/assets/js/backlog.js?v=20261021" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
@@ -51,7 +51,7 @@
   "address":{"@type":"PostalAddress","streetAddress":"395 Independence Plaza, Suite 301","addressLocality":"Selden","addressRegion":"NY","postalCode":"11784","addressCountry":"US"},
   "areaServed":["Long Island, NY","The Hamptons","New York City"],
   "priceRange":"$$",
-  "aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"129"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"135"},
   "sameAs":["https://instagram.com/nicktylertattoo"]
 }
 </script>
@@ -60,6 +60,17 @@
 <div class="grain" aria-hidden="true"></div>
 
 <main>
+  <!-- Holiday gift card marquee. A champagne band above the splash, linking
+       straight to the gift card page. The track carries the set twice and
+       slides exactly -50%, so the loop has no seam. Removes itself once the
+       bonus ends (data-until, midnight Dec 25 Eastern), and the splash gets
+       its full screen back through the .gm + .splash rule. -->
+  <a class="gm" id="gm" href="https://link.inkedin.tools/gift-card/6ac4e34d8d88831619fe9d46" target="_blank" rel="noopener" data-track="gift_marquee" data-until="2026-12-25T05:00:00Z">
+    <span class="gm__sr">Holiday gift cards are open. Buy $200 or more in gift cards and get a $25 card for you, through December 24. Shop gift cards.</span>
+    <span class="gm__track" aria-hidden="true"><span class="gm__set"><span>Holiday gift cards are open</span><i>//</i><span>Buy $200+ in gift cards, get a $25 card for you</span><i>//</i><span>Bonus ends Dec 24</span><i>//</i><span>Send it by email with your own note</span><i>//</i><span>Your bonus card is good Jan 1 to Mar 31</span><i>//</i><span class="gm__go">Shop gift cards &rarr;</span><i>//</i></span><span class="gm__set"><span>Holiday gift cards are open</span><i>//</i><span>Buy $200+ in gift cards, get a $25 card for you</span><i>//</i><span>Bonus ends Dec 24</span><i>//</i><span>Send it by email with your own note</span><i>//</i><span>Your bonus card is good Jan 1 to Mar 31</span><i>//</i><span class="gm__go">Shop gift cards &rarr;</span><i>//</i></span></span>
+  </a>
+  <script>(function(){var g=document.getElementById('gm');if(g&&Date.now()>Date.parse(g.getAttribute('data-until')))g.parentNode.removeChild(g);})();</script>
+
   <section class="splash">
     <!-- the OO: obsidian rings interlocked as the logo mark, silhouetted by a
          breathing backlight. No autoplay attribute on purpose — shell.js starts
@@ -74,29 +85,29 @@
       <p class="hero-sub">Fine line &middot; Ornamental &middot; Floral &middot; Blackwork &middot; Geometric</p>
     </div>
 
-    <nav class="quad" aria-label="Choose a booking path">
+    <nav class="quad quad--3" aria-label="Choose a booking path">
       <a class="quad-cell" href="flash/">
         <svg class="door-mark" aria-hidden="true"><use href="#m-seed"></use></svg>
-        <span class="quad-name">The Collection</span>
-        <span class="quad-tag mono"><span data-nt="avail">28</span> of <span data-nt="total">38</span> live</span>
+        <span class="quad-copy">
+          <span class="quad-name">The Collection</span>
+          <span class="quad-tag mono"><span data-nt="avail">28</span> of <span data-nt="total">38</span> live</span>
+        </span>
         <span class="quad-go mono">Claim one <span class="quad-arr" aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="quad-cell" href="custom/">
         <svg class="door-mark" aria-hidden="true"><use href="#m-one"></use></svg>
-        <span class="quad-name">Custom Request</span>
-        <span class="quad-tag mono"><span data-nt="custom-wait">3&ndash;5 weeks out</span></span>
+        <span class="quad-copy">
+          <span class="quad-name">Custom Request</span>
+          <span class="quad-tag mono"><span data-nt="custom-wait">3&ndash;5 weeks out</span></span>
+        </span>
         <span class="quad-go mono">Start one <span class="quad-arr" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="quad-cell" href="events/">
-        <svg class="door-mark" aria-hidden="true"><use href="#m-vesica"></use></svg>
-        <span class="quad-name">Private Events</span>
-        <span class="quad-tag mono">Booking 2027</span>
-        <span class="quad-go mono">Enquire <span class="quad-arr" aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="quad-cell" href="otaat/">
         <svg class="door-mark" aria-hidden="true"><use href="#m-flower"></use></svg>
-        <span class="quad-name">One Tattoo At A Time</span>
-        <span class="quad-tag mono">Back in October &middot; free</span>
+        <span class="quad-copy">
+          <span class="quad-name">One Tattoo At A Time</span>
+          <span class="quad-tag mono">Fri, Jan 29 &middot; free</span>
+        </span>
         <span class="quad-go mono">Read more <span class="quad-arr" aria-hidden="true">&rarr;</span></span>
       </a>
     </nav>
@@ -211,7 +222,7 @@
       <div class="rate">
         <span class="rate__num">5.0</span>
         <span class="rate__stars" role="img" aria-label="Rated 5.0 out of 5"><i style="--i:0">&#9733;</i><i style="--i:1">&#9733;</i><i style="--i:2">&#9733;</i><i style="--i:3">&#9733;</i><i style="--i:4">&#9733;</i></span>
-        <span class="rate__say">100+ five star reviews on Google</span>
+        <span class="rate__say"><b class="rate__count" data-rv="count">135</b> five star reviews on Google</span>
       </div>
 
       <!-- Reviews as one horizontal lane instead of a lead card plus a grid.
@@ -430,7 +441,7 @@
       </div>
 
       <a class="allrev" href="https://www.google.com/search?q=Nick+Tyler+Tattoo+Selden+NY+reviews" target="_blank" rel="noopener">
-        <span class="allrev__txt">Read all 129 on Google</span>
+        <span class="allrev__txt">Read all <span data-rv="count">135</span> on Google</span>
         <span class="allrev__go mono">Open &rarr;</span>
       </a>
     </div>

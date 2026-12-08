@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261208">
 <script src="/assets/js/config.js"></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
 <style>
@@ -39,11 +39,11 @@
 .ck li{position:relative;padding-left:26px;color:#B5ADA2}
 .ck li::before{content:"\2713";position:absolute;left:0;color:var(--gold);font-family:var(--mono)}
 /* labels at a readable size on this page */
-.sidx{font-size:.875rem;letter-spacing:.16em}
-.nav-cta{font-size:.8rem}
-.foot-cols{font-size:.875rem}
-.foot-cols b{font-size:.8rem}
-.foot-base{font-size:.8rem}
+.sidx{font-size:max(.875rem, var(--fs-min, 0px));letter-spacing:.16em}
+.nav-cta{font-size:max(.8rem, var(--fs-min, 0px))}
+.foot-cols{font-size:max(.875rem, var(--fs-min, 0px))}
+.foot-cols b{font-size:max(.8rem, var(--fs-min, 0px))}
+.foot-base{font-size:max(.8rem, var(--fs-min, 0px))}
 @media (max-width:420px){.nav-cta{letter-spacing:.06em;padding:.75em .8em}}
 </style>
 </head>
