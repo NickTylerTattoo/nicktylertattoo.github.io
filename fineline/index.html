@@ -7,7 +7,7 @@
 <title>Fine line tattoos on Long Island · Nick Tyler Tattoo</title>
 <meta name="description" content="Fine line tattoos in Selden, Long Island, NY: delicate florals, script and ornamental detail, sized and shaded to hold up for years. Pieces from $250. Submit your idea and get approval by text.">
 <link rel="canonical" href="https://nicktylertattoo.com/fineline/">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#F5EFE7">
 <meta property="og:title" content="Fine line tattoos · Nick Tyler Tattoo">
 <meta property="og:description" content="Delicate fine line work, sized and shaded to hold up for years. Long Island, NY.">
 <meta property="og:type" content="website">
@@ -43,8 +43,47 @@
 <script src="/assets/js/config.js?v=20261118"></script>
 <script src="/assets/js/backlog.js?v=20261021" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
+<style>
+/* light theme for /fineline/: same brand (Space Grotesk, Space Mono, champagne), on cream */
+.pg-light{
+  --ink:#F5EFE7; --surface:#EDE5DA; --surface-2:#E6DCCF;
+  --bone:#1E1C1A; --bone-dim:rgba(30,28,26,.72); --bone-faint:rgba(30,28,26,.52); --bone-ghost:rgba(30,28,26,.14);
+  --gold:#6F5E3E; --gold-rich:#6F5E3E;
+  --line:rgba(30,28,26,.12); --line-2:rgba(30,28,26,.22);
+}
+.pg-light .ink,.pg-light .cursor{display:none!important}
+.pg-light .stitle{font-weight:400;letter-spacing:-.035em}
+.pg-light .stitle--hero{font-weight:400;line-height:1.02}
+.pg-light .slead{color:var(--bone-dim)}
+.pg-light .nav-oo circle{stroke:#6F5E3E}
+.pg-light .nav.is-stuck{background:rgba(245,239,231,.86)}
+.pg-light .mobilebar{background:rgba(245,239,231,.92)}
+.pg-light .btn--solid{background:#1E1C1A;color:#F5EFE7}
+.pg-light .btn--solid:hover{background:#6F5E3E}
+.pg-light .mobilebar__btn--solid{background:#1E1C1A;color:#F5EFE7}
+.pg-light .faq-tab.is-active{background:#1E1C1A;color:#F5EFE7;border-color:#1E1C1A}
+.pg-light .flgrid img{border:0}
+.pg-light .rvw{background:#FBF8F3}
+.pg-light .chero__scrim{display:none}
+.pg-light .chero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.pg-light .chero__bg{position:relative;inset:auto;order:-1;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
+.pg-light .chero__in{width:100%}
+@media(min-width:900px){
+  .pg-light .chero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;max-width:1280px;margin:0 auto;padding-top:120px}
+  .pg-light .chero__bg{order:2;aspect-ratio:4/5}
+}
+@media(max-width:899px){.pg-light .chero{padding-top:84px}}
+.pg-light .csteps{background:#FBF8F3;backdrop-filter:none}
+/* the GHL form is dark inside its frame, so its section stays a dark band on purpose */
+.pg-light .cform-sec{
+  --ink:#0A0A0B; --surface:#141414; --bone:#EDEAE3; --bone-dim:rgba(237,234,227,.62); --bone-faint:rgba(237,234,227,.40);
+  --gold:#B8A98A; --line:rgba(237,234,227,.12); --line-2:rgba(237,234,227,.22);
+  background:#0A0A0B;color:#EDEAE3;max-width:none}
+.pg-light .cform-sec > *{max-width:1280px;margin-left:auto;margin-right:auto}
+.pg-light .cform-sec .stitle{font-weight:400}
+</style>
 </head>
-<body class="pg-custom pg-fineline">
+<body class="pg-custom pg-fineline pg-light">
 
   <div class="cursor" id="cursor" aria-hidden="true"></div>
   <canvas class="ink" id="ink" aria-hidden="true"></canvas>
