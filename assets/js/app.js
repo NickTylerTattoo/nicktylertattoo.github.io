@@ -697,11 +697,11 @@ const FAQ = {
   /* /fineline/ only. Keep the price and session lines in step with the
      custom answers below. */
   fineline: [
-    ['Will fine line blur or fade?', "Every tattoo softens a little over the years. What makes fine line blur is detail packed too small, so I size each piece to give the lines room and shade with stipple instead of heavy fill. Sunscreen and good healing do the rest, and you get a full aftercare guide."],
-    ['How small can it be?', "Small is welcome, with a $250 minimum. If your idea has more detail than the size can hold, I'll suggest going a little bigger so it stays clean for years."],
-    ['How much does fine line cost?', "$250 an hour with a $250 minimum. Most fine line pieces, from palm size up to forearm length, fit one 3 hour session. You get a personal estimate when your request is approved."],
-    ['Do you do color?', "Most of my work is black and grey, and I do take on some color. Mention it in your request."],
-    ['Can you match a reference I found online?', "Send it. In the form you choose how close to stay: exact, close to it in my style, or the same idea with my own take."]
+    ['Do fine line tattoos fade faster than traditional tattoos?', "When done with the wrong needle depth or rushed technique, yes. I calibrate needle grouping, ink saturation and spacing for long-term healing so your lines settle cleanly instead of dropping out or blurring together. Proper aftercare and daily sunscreen once healed make a major difference. You can read my full healing guide on the <a href=\"/aftercare/\">Aftercare page</a>."],
+    ['Is this a good studio for a first tattoo?', "Yes. Plenty of my clients come in for their first piece. Because the suite is private and appointment-only, we take our time with sizing, stencil placement and comfort without anyone hovering over your shoulder."],
+    ['How far out are you booked?', "The current wait is shown at the top of this page and updates from my calendar. If you want something sooner or prefer a pre-drawn design, check <a href=\"/flash/\">The Collection</a> for available flash pieces."],
+    ['Can I bring a friend to my appointment?', "Because the studio is a compact private suite designed for a quiet, focused session, I ask clients to come solo. If you have a specific need, just mention it when we text to confirm your date."],
+    ['Do you do color?', "Most of my work is black and grey, and I do take on some color. Mention it in your request."]
   ],
   flash: [
     ['How do I book a flash design?', "Pick any design from The Collection and hit Claim. The booking calendar opens right there. Choose your date and leave a $50 deposit to lock it in. The deposit credits toward your session."],
@@ -721,7 +721,7 @@ const FAQ = {
     ['How do I get an estimate?', "The request form gives me everything I need to price it accurately, so start there. If an estimate is all you're after right now, say so in the notes."]
   ],
   general: [
-    ['Where are you located?', "A private studio in Suffolk County, Long Island, NY. By appointment only. The exact address is shared 24 hours before your appointment."],
+    ['Where are you located?', "A private suite inside My Salon Suite, 395 Independence Plaza, Suite 301, Selden, NY 11784, with free parking outside. By appointment only."],
     /* NOTE: custom.nicktylertattoo.com frames this as "custom pieces start at $250"
        and routes pricing through the request form. It makes no "free design" claim,
        so that line was dropped here rather than left contradicting the live page. */
