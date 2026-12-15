@@ -694,6 +694,15 @@ function mobilebarReveal(){
 
 /* ---------- FAQ (three tiles + accordion) ---------- */
 const FAQ = {
+  /* /fineline/ only. Keep the price and session lines in step with the
+     custom answers below. */
+  fineline: [
+    ['Will fine line blur or fade?', "Every tattoo softens a little over the years. What makes fine line blur is detail packed too small, so I size each piece to give the lines room and shade with stipple instead of heavy fill. Sunscreen and good healing do the rest, and you get a full aftercare guide."],
+    ['How small can it be?', "Small is welcome, with a $250 minimum. If your idea has more detail than the size can hold, I'll suggest going a little bigger so it stays clean for years."],
+    ['How much does fine line cost?', "$250 an hour with a $250 minimum. Most fine line pieces, from palm size up to forearm length, fit one 3 hour session. You get a personal estimate when your request is approved."],
+    ['Do you do color?', "Most of my work is black and grey, and I do take on some color. Mention it in your request."],
+    ['Can you match a reference I found online?', "Send it. In the form you choose how close to stay: exact, close to it in my style, or the same idea with my own take."]
+  ],
   flash: [
     ['How do I book a flash design?', "Pick any design from The Collection and hit Claim. The booking calendar opens right there. Choose your date and leave a $50 deposit to lock it in. The deposit credits toward your session."],
     ['Are the flash designs really one-of-one?', "Yes. Each design is tattooed once, then retired for good. Once it's claimed, it's gone, so if one speaks to you, grab it."],
