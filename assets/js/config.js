@@ -22,7 +22,17 @@ window.NT_CONFIG = {
   ga4Id:        'G-Y9Z1VR6P6E'          /* GA4 Measurement ID. Set to '' to switch GA4 off. */
 };
 
+/* Scripted browsers get the site as normal but never reach Meta or Google Analytics.
+   Dec 2026: one headless Chrome on a 30 minute timer was tapping Claim about 30 times a day.
+   800x600 is headless Chrome's built-in screen size; no current phone or monitor uses it. */
+const BOT = navigator.webdriver === true
+  || /headless|phantomjs|puppeteer|playwright/i.test(navigator.userAgent)
+  || (screen.width === 800 && screen.height === 600);
+window.NT_BOT = BOT;
+
 /* Meta Pixel */
+if (BOT) window.fbq = function(){};
+else {
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -30,9 +40,10 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', window.NT_CONFIG.metaPixelId);
 fbq('track','PageView');
+}
 
 /* Google Analytics (GA4): loads only when ga4Id is set above. */
-if (window.NT_CONFIG.ga4Id) {
+if (window.NT_CONFIG.ga4Id && !BOT) {
   var ga = document.createElement('script');
   ga.async = true;
   ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.NT_CONFIG.ga4Id);

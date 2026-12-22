@@ -32,6 +32,10 @@
 
 <!-- Meta Pixel -->
 <script>
+/* Same bot filter as /assets/js/config.js: scripted browsers never reach Meta or Google Analytics */
+window.NT_BOT = navigator.webdriver === true || /headless|phantomjs|puppeteer|playwright/i.test(navigator.userAgent) || (screen.width === 800 && screen.height === 600);
+if (window.NT_BOT) window.fbq = function(){};
+else {
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -42,14 +46,15 @@ s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '598145411993915');
 fbq('track', 'PageView');
+}
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1" alt="" /></noscript>
 
 <!-- Google Analytics (GA4). The other pages load it from /assets/js/config.js; this page stands alone. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y9Z1VR6P6E"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+if (!window.NT_BOT) { const ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Y9Z1VR6P6E'; document.head.appendChild(ga); }
 gtag('js', new Date());
 gtag('config', 'G-Y9Z1VR6P6E');
 </script>
