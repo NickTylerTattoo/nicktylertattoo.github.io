@@ -99,7 +99,7 @@ One accent color, two typefaces, hairlines, lots of black space. The tattoo phot
 
 ## Logo
 
-The permanent logo is two fine overlapping rings over NICK TYLER. Use it anywhere a logo goes, once.
+The permanent logo is two fine overlapping rings over NICK TYLER. Use it anywhere a logo goes, once. Reel covers carry no logo.
 
 - **Files:** Drive, NTT > Brand > Logo. Three versions: Dark-Backgrounds, Light-Backgrounds, Over-Photos (PNG, PDF, SVG).
 - **Build:** ring radius 25, centers 26 apart, line 1. NICK TYLER in Space Grotesk 600 at 16.667, no kerning, centered, baseline 52.78 below the ring centers.
@@ -196,5 +196,5 @@ Run this on every page and graphic before it goes out.
 3. **Text is big enough and bright enough.** Sizes as above. Contrast at least 4.5 to 1, or 3 to 1 for large headlines.
 4. **One clear next step.**
 5. **No em dashes, no filler labels, no emoji icons.**
-6. **The permanent logo, once.**
+6. **Any logo is the permanent one, once.** Reel covers carry none.
 7. **Graphics only:** shrink it to 270px wide. Every word still reads.
