@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261223">
 <script src="/assets/js/config.js"></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
 <style>
@@ -34,7 +34,7 @@
 .btitle{font-weight:700;font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.03em;line-height:1.02}
 .tabbox{background:var(--surface);border:1px solid var(--line);margin:18px 0 20px}
 .tabbox__tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.tabbox__tab{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-dim);padding:13px 20px;border-right:1px solid var(--line);transition:color .25s,background .25s}
+.tabbox__tab{font-family:var(--mono);font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-dim);padding:13px 20px;border-right:1px solid var(--line);transition:color .25s,background .25s}
 .tabbox__tab:hover{color:var(--bone)}
 .tabbox__tab[aria-selected="true"]{color:var(--gold);background:var(--surface-2)}
 .tabbox__panel{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
@@ -47,8 +47,15 @@
 .lockcta{max-width:1280px;margin:0 auto;padding:clamp(30px,4.5vw,52px) clamp(18px,4vw,56px);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .lockcta__big{display:inline-flex;align-items:center;gap:.32em;font-weight:700;font-size:clamp(2.2rem,7vw,5rem);letter-spacing:-.03em;line-height:1;color:var(--bone-faint);cursor:default;user-select:none}
 .lockcta__lock{flex:none}
-.lockcta__note{font-size:.68rem;letter-spacing:.08em;color:var(--bone-dim)}
-.bfoot{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:24px clamp(18px,4vw,56px) 32px;border-top:1px solid var(--line);font-size:.68rem;letter-spacing:.08em;color:var(--bone-faint)}
+.lockcta__note{font-size:.8125rem;letter-spacing:.08em;color:var(--bone-dim)}
+.bfoot{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:24px clamp(18px,4vw,56px) 32px;border-top:1px solid var(--line);font-size:.8125rem;letter-spacing:.08em;color:var(--bone-faint)}
+/* Phones: four tabs at 13px no longer fit one row, so they sit two by two. */
+@media(max-width:480px){
+  .tabbox__tabs{display:grid;grid-template-columns:1fr 1fr}
+  .tabbox__tab{padding:14px 20px;min-height:44px;text-align:left}
+  .tabbox__tab:nth-child(even){border-right:0}
+  .tabbox__tab:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
 </style>
 </head>
 <body>

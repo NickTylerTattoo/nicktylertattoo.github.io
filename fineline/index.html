@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261223">
 <style>
 /* fine line page: work grid and the three "built to last" notes */
 .flwork{position:relative;z-index:2;background:var(--ink);max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:clamp(48px,7vw,96px) clamp(20px,4vw,48px)}
@@ -47,7 +47,7 @@
 /* light theme for /fineline/: same brand (Space Grotesk, Space Mono, champagne), on cream */
 .pg-light{
   --ink:#F5EFE7; --surface:#EDE5DA; --surface-2:#E6DCCF;
-  --bone:#1E1C1A; --bone-dim:rgba(30,28,26,.72); --bone-faint:rgba(30,28,26,.52); --bone-ghost:rgba(30,28,26,.14);
+  --bone:#1E1C1A; --bone-dim:rgba(30,28,26,.72); --bone-faint:rgba(30,28,26,.64); --bone-ghost:rgba(30,28,26,.14);
   --gold:#6F5E3E; --gold-rich:#6F5E3E;
   --line:rgba(30,28,26,.12); --line-2:rgba(30,28,26,.22);
 }
@@ -145,7 +145,7 @@
           <a href="/flash/" class="btn btn--ghost" data-cursor="link" data-track="hero_collection">Browse The Collection <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="chero-meta mono">
-          <span>5.0 &#9733; on Google (136 reviews)</span>
+          <span>5.0 &#9733; on Google (<span data-rv="count">141</span> reviews)</span>
           <span>$250 minimum</span>
           <span>Private suite, no walk-ins</span>
           <span><span class="dot"></span>Booking <span data-nt="custom-wait">3 to 5 weeks out</span></span>
@@ -277,7 +277,7 @@
         <div class="crate">
           <span class="crate__num">5.0</span>
           <span class="crate__stars" role="img" aria-label="Rated 5.0 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span class="crate__say">Verified &middot; Google &middot; 136 reviews</span>
+          <span class="crate__say">Verified &middot; Google &middot; <span data-rv="count">141</span> reviews</span>
         </div>
       </div>
       <!-- One horizontal lane, matching the home page: the track carries the
@@ -421,7 +421,7 @@
         </div>
       </div>
             <a class="rev-all" href="https://www.google.com/search?q=Nick+Tyler+Tattoo+Selden+NY+reviews" target="_blank" rel="noopener" data-cursor="link" data-track="reviews_google">
-        <b>Read all 136 on Google</b><span aria-hidden="true">&rarr;</span>
+        <b>Read all <span data-rv="count">141</span> on Google</b><span aria-hidden="true">&rarr;</span>
       </a>
     </section>
 
@@ -500,5 +500,6 @@
   <script src="https://link.inkedin.tools/js/form_embed.js"></script>
   <script src="/assets/js/catalog.js?v=20261003"></script>
   <script src="/assets/js/app.js?v=20261215b"></script>
+<script src="/assets/js/reviews.js?v=20261223"></script>
 </body>
 </html>
