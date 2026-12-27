@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="ntt-page" content="book-half">
-<title>Book your half session · Nick Tyler Tattoo</title>
-<meta name="description" content="Your custom request is approved. Pick your date, leave your deposit, and your half session is locked in.">
+<title>Lock in your date · Nick Tyler Tattoo</title>
+<meta name="description" content="Your custom request is approved. Pick your date, leave your deposit, and you're locked in.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://nicktylertattoo.com/book/half/">
 <meta name="theme-color" content="#0A0A0B">
-<meta property="og:title" content="You're approved. Book your half session.">
+<meta property="og:title" content="You're approved. Lock in your date.">
 <meta property="og:description" content="Your private booking page. Pick a date, leave your $150 deposit, and it's locked.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nicktylertattoo.com/book/half/">
@@ -30,7 +30,7 @@
    nothing below the calendar but the deposit line and the footer. */
 .bsec{padding:clamp(88px,11vw,132px) clamp(18px,4vw,56px) clamp(48px,7vw,84px)}
 .bwrap{max-width:1280px;margin:0 auto}
-.bwrap .sidx{margin-bottom:8px}
+.bwrap .sidx{margin-bottom:8px;font-size:.8125rem}
 .btitle{font-weight:700;font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.03em;line-height:1.02}
 .tabbox{background:var(--surface);border:1px solid var(--line);margin:18px 0 20px}
 .tabbox__tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
@@ -43,7 +43,7 @@
 .tabbox__n{font-size:.82rem;color:var(--bone-dim);line-height:1.6;max-width:82ch}
 .calpanel{background:var(--surface);border:1px solid var(--line);padding:clamp(8px,1.2vw,16px)}
 .calpanel iframe{background:transparent}
-.reassure{margin-top:24px;border-top:0;padding-top:0}
+.reassure{margin-top:24px;border-top:0;padding-top:0;font-size:.8125rem}
 .lockcta{max-width:1280px;margin:0 auto;padding:clamp(30px,4.5vw,52px) clamp(18px,4vw,56px);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .lockcta__big{display:inline-flex;align-items:center;gap:.32em;font-weight:700;font-size:clamp(2.2rem,7vw,5rem);letter-spacing:-.03em;line-height:1;color:var(--bone-faint);cursor:default;user-select:none}
 .lockcta__lock{flex:none}
@@ -77,18 +77,18 @@
     <section class="bsec" id="book">
       <div class="bwrap">
         <div class="sidx mono">// You&rsquo;re approved</div>
-        <h1 class="btitle">Lock in your <span class="ser">half session</span>.</h1>
+        <h1 class="btitle">Lock in your <span class="ser">date</span>.</h1>
 
         <div class="tabbox">
-          <div class="tabbox__tabs" role="tablist" aria-label="Session details">
+          <div class="tabbox__tabs" role="tablist" aria-label="What to know before you book">
             <button class="tabbox__tab" id="tabIncl" role="tab" aria-selected="true" aria-controls="panIncl" data-track="tab_included">Included</button>
-            <button class="tabbox__tab" id="tabBlock" role="tab" aria-selected="false" aria-controls="panBlock" data-track="tab_block">Your block</button>
+            <button class="tabbox__tab" id="tabBlock" role="tab" aria-selected="false" aria-controls="panBlock" data-track="tab_block">Your time</button>
             <button class="tabbox__tab" id="tabDeposit" role="tab" aria-selected="false" aria-controls="panDeposit" data-track="tab_deposit">Deposit</button>
             <button class="tabbox__tab" id="tabRate" role="tab" aria-selected="false" aria-controls="panRate" data-track="tab_rate">Rate</button>
           </div>
           <div class="tabbox__panel" id="panBlock" role="tabpanel" aria-labelledby="tabBlock" hidden>
-            <span class="tabbox__v">Up to 3 hours</span>
-            <span class="tabbox__n">I hold the full block for you either way. If we finish in 1 hour, you only pay for 1 hour.</span>
+            <span class="tabbox__v">Held just for you</span>
+            <span class="tabbox__n">I set aside enough time that nobody&rsquo;s rushed, and you only pay for the time we use. If your idea gets bigger, text me before you book so I can hold more.</span>
           </div>
           <div class="tabbox__panel" id="panDeposit" role="tabpanel" aria-labelledby="tabDeposit" hidden>
             <span class="tabbox__v">$150</span>
@@ -96,11 +96,11 @@
           </div>
           <div class="tabbox__panel" id="panRate" role="tabpanel" aria-labelledby="tabRate" hidden>
             <span class="tabbox__v">$250 an hour</span>
-            <span class="tabbox__n">Half sessions max out at $750. The final price depends on the size, placement and the amount of detail in your piece.</span>
+            <span class="tabbox__n">One hour minimum. The final price depends on the size, placement and the amount of detail in your piece. If you want a price range before you book, just text me.</span>
           </div>
           <div class="tabbox__panel" id="panIncl" role="tabpanel" aria-labelledby="tabIncl">
             <span class="tabbox__v">A five-star experience</span>
-            <span class="tabbox__n">Complete aftercare package, a shareable photo and video gallery of your finished piece, snacks and refreshments, and nobody waiting behind you.</span>
+            <span class="tabbox__n">Complete aftercare package, a shareable photo and video gallery of your finished piece, snacks and refreshments, and a private studio with one client at a time.</span>
           </div>
         </div>
 
