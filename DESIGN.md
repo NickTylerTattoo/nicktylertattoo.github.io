@@ -186,6 +186,7 @@ Short and soft, about a third of a second. Content is visible before any animati
 - **/otaat and /events:** their own serif look (Instrument Serif and DM Sans).
 - **Homepage:** a few cards still have 12px corners. New work is square.
 - **Older pages:** /custom, /flash, /book and the info pages still carry the earlier cream, `#EDEAE3`. Anything new uses `#F2ECE1`.
+- **Concept pieces on the feed:** may be type-only on the paper ground, with a torn champagne highlight, a simple ink line drawing, and one guest typeface when the idea is a letter or a form. Everything else in this file holds.
 
 ## Before It Ships
 
