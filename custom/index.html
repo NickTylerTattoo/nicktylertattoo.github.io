@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css?v=20261230">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261230b">
 <script src="/assets/js/config.js?v=20261222"></script>
 <script src="/assets/js/backlog.js?v=20261021" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
@@ -54,17 +54,16 @@
       <img class="chero__bg" src="/assets/custom-hero.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
       <div class="chero__scrim" aria-hidden="true"></div>
       <div class="chero__in">
-        <div class="chero__main">
         <div class="sidx mono">Custom tattoo booking &middot; Selden, NY</div>
         <h1 class="stitle stitle--hero">Let&rsquo;s design your<br><span class="ser">custom tattoo</span>.</h1>
         <p class="slead">Black and grey fine line, ornamental and illustrative work, from palm-sized pieces to full sleeves.</p>
-        <!-- Finished work, all four already on /fineline/. A size, time or price goes in a
-             caption only when Nick has confirmed it for that piece. -->
+        <!-- Finished work, photos only (Nick, Dec 30 2026: no words under them, no price up here).
+             Every photo on this page is one he has already posted. -->
         <div class="cwork" role="group" aria-label="Finished tattoos by Nick Tyler" tabindex="0">
-          <figure><img src="/assets/custom/work-snake-lilies.webp" width="480" height="600" alt="Black and grey snake wrapped through lilies down the ribs, tattooed by Nick Tyler" decoding="async"><figcaption><b>Snake and lilies</b>Ribs, 12 in, $875</figcaption></figure>
-          <figure><img src="/assets/custom/work-ornamental-chest.webp" width="480" height="600" alt="Ornamental leaves and dotwork across the chest and collarbones, tattooed by Nick Tyler" decoding="async"><figcaption><b>Ornamental collar</b>Chest</figcaption></figure>
-          <figure><img src="/assets/custom/work-floral-date.webp" width="480" height="600" alt="Fine line wildflowers with a date on the inner forearm, tattooed by Nick Tyler" decoding="async"><figcaption><b>Wildflowers, a date</b>Forearm</figcaption></figure>
-          <figure><img src="/assets/custom/work-rose.webp" width="480" height="600" alt="Single fine line rose in purple ink on the forearm, tattooed by Nick Tyler" loading="lazy" decoding="async"><figcaption><b>One rose</b>Forearm</figcaption></figure>
+          <img src="/assets/custom/work-snake-lilies.webp" width="480" height="600" alt="Black and grey snake wrapped through lilies down the ribs, tattooed by Nick Tyler" decoding="async">
+          <img src="/assets/custom/work-ornamental-chest.webp" width="480" height="600" alt="Ornamental leaves and dotwork across the chest and collarbones, tattooed by Nick Tyler" decoding="async">
+          <img src="/assets/custom/work-blackwork.webp" width="480" height="600" alt="Ornamental blackwork covering the forearm, tattooed by Nick Tyler" decoding="async">
+          <img src="/assets/custom/work-wheel.webp" width="480" height="600" alt="Wheel of Fortune card framed by flowers on the upper arm, tattooed by Nick Tyler" loading="lazy" decoding="async">
         </div>
         <div class="crate">
           <span class="crate__num">5.0</span>
@@ -83,19 +82,39 @@
           <span><span class="dot"></span>Now booking &middot; <span data-nt="custom-wait">3 to 5 weeks out</span></span>
           <span>Replies in 1 to 3 business days</span>
         </div>
-        </div>
-        <!-- Price guide. $250 an hour, one hour minimum; over one day is $1,200 a session up to
-             6 hours, down from $1,500 (Nick, Dec 25 2026). Deposits $150 and $250 (Dec 30 2026). -->
-        <div class="cprice">
-          <h2 class="cprice__h">Custom pieces from $250</h2>
-          <dl class="cprice__l">
-            <div><dt>Most pieces hand size and smaller</dt><dd>$250 to $750</dd></div>
-            <div><dt>Bigger than your hand</dt><dd>from $750</dd></div>
-            <div><dt>Sleeves and bigger projects</dt><dd>$1,200 a session</dd><dd class="cprice__n">Up to 6 hours each, down from $1,500</dd></div>
-          </dl>
-          <p>$250 an hour, one hour minimum. You get your own estimate before you book.</p>
-          <p>A deposit holds your date: $150 for most tattoos hand size and smaller, $250 for bigger ones. It comes off your total.</p>
-        </div>
+      </div>
+    </section>
+
+    <!-- Prices by size, two examples each. $250 an hour, one hour minimum; over one day is $1,200 a
+         session up to 6 hours, down from $1,500 (Nick, Dec 25 2026). Deposits $150 and $250 (Dec 30 2026). -->
+    <section class="cprice" id="prices">
+      <h2 class="cprice__h">Custom pieces from $250</h2>
+      <ul class="cprice__sizes">
+        <li>
+          <div class="cprice__t"><h3>Hand size or smaller</h3><p class="cprice__p">$250 to $750</p></div>
+          <div class="cprice__pics">
+            <img src="/assets/custom/work-floral-date.webp" width="480" height="600" alt="Example: fine line wildflowers with a date on the forearm" loading="lazy" decoding="async">
+            <img src="/assets/custom/work-rose.webp" width="480" height="600" alt="Example: a single fine line rose in purple ink on the forearm" loading="lazy" decoding="async">
+          </div>
+        </li>
+        <li>
+          <div class="cprice__t"><h3>Bigger than your hand</h3><p class="cprice__p">from $750</p></div>
+          <div class="cprice__pics">
+            <img src="/assets/custom/size-bigger-hip.webp" width="400" height="500" alt="Example: fine line rose and peony down the hip" loading="lazy" decoding="async">
+            <img src="/assets/custom/size-bigger-mandala.webp" width="400" height="500" alt="Example: yin yang mandala on the upper back" loading="lazy" decoding="async">
+          </div>
+        </li>
+        <li>
+          <div class="cprice__t"><h3>Sleeves and bigger projects</h3><p class="cprice__p">$1,200 a session</p><p class="cprice__n">Up to 6 hours each, down from $1,500</p></div>
+          <div class="cprice__pics">
+            <img src="/assets/custom/size-sleeve-geometry.webp" width="400" height="500" alt="Example: sacred geometry and flower sleeve" loading="lazy" decoding="async">
+            <img src="/assets/custom/size-sleeve-back.webp" width="400" height="500" alt="Example: ornamental dotwork across the full back" loading="lazy" decoding="async">
+          </div>
+        </li>
+      </ul>
+      <div class="cprice__notes">
+        <p>$250 an hour, one hour minimum. You get your own estimate before you book.</p>
+        <p>A deposit holds your date: $150 for most tattoos hand size and smaller, $250 for bigger ones. It comes off your total.</p>
       </div>
     </section>
 
@@ -154,23 +173,18 @@
         <h2 class="stitle">Three easy steps,<br><span class="ser">one finished piece</span>.</h2>
         <p class="slead">All custom work starts with one simple form. It lets us agree on direction and style early, so I show up on session day with the best possible tattoo ready for you.</p>
       </div>
-      <div class="ptl" id="ptl">
+      <div class="ptl ptl--still">
         <div class="ptl__track">
-          <div class="ptl__fill" id="ptlFill"></div>
-          <span class="ptl__node" style="left:0"></span>
-          <span class="ptl__node" style="left:calc(33.333% - 4px)"></span>
-          <span class="ptl__node" style="left:calc(66.667% - 4px)"></span>
+          <div class="ptl__fill"></div>
+          <span class="ptl__node is-on" style="left:0"></span>
+          <span class="ptl__node is-on" style="left:calc(33.333% - 4px)"></span>
+          <span class="ptl__node is-on" style="left:calc(66.667% - 4px)"></span>
         </div>
         <ol class="ptl__steps">
           <li class="ptl__step"><span class="ptl__n mono">Step 01</span><span class="ptl__t">Submit your request</span></li>
           <li class="ptl__step"><span class="ptl__n mono">Step 02</span><span class="ptl__t">Wait for approval</span></li>
           <li class="ptl__step"><span class="ptl__n mono">Step 03</span><span class="ptl__t">Book your session</span></li>
         </ol>
-      </div>
-      <div class="pvideo">
-        <div class="pvideo__frame">
-          <video id="processVideo" src="/assets/custom-flow.mp4" poster="/assets/custom-flow-poster.jpg" data-cuts="0.3333,0.6061" muted loop playsinline preload="metadata" width="880" height="1920" aria-label="Walkthrough of the custom request process: submit the form, get approval by text, then book with a private link"></video>
-        </div>
       </div>
     </section>
 
