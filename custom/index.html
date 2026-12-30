@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css?v=20261230b">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261230c">
 <script src="/assets/js/config.js?v=20261222"></script>
-<script src="/assets/js/backlog.js?v=20261021" defer></script>
+<script src="/assets/js/backlog.js?v=20261230" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
 </head>
 <body class="pg-custom">
@@ -68,7 +68,7 @@
         <div class="crate">
           <span class="crate__num">5.0</span>
           <span class="crate__stars" role="img" aria-label="Rated 5.0 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span class="crate__say">5.0 across <span data-rv="count">141</span> Google reviews</span>
+          <span class="crate__say"><span data-rv="count">141</span> Google reviews</span>
         </div>
         <div class="chero-cta">
           <a href="#custom" class="btn btn--solid" data-cursor="link" data-track="hero_cta">Start your request <span aria-hidden="true">&darr;</span></a>
@@ -114,16 +114,24 @@
       </ul>
       <div class="cprice__notes">
         <p>$250 an hour, one hour minimum. You get your own estimate before you book.</p>
-        <p>A deposit holds your date: $150 for most tattoos hand size and smaller, $250 for bigger ones. It comes off your total.</p>
+        <p>A deposit holds your date: $150 or $250, depending on size. It comes off your total.</p>
       </div>
     </section>
 
+    <div class="cbook">
+    <!-- Open days come live from the Full Session calendar (assets/js/backlog.js draws them).
+         If that feed is down, only the line of text shows. Above the form on phones, beside it on computers. -->
+    <aside class="cwhen" id="when" aria-label="Now booking">
+      <span class="fact__k mono">Now booking</span>
+      <span class="fact__v" data-nt="custom-wait">3 to 5 weeks out</span>
+      <div class="cal" data-nt-cal></div>
+      <p class="cwhen__n">You pick your day once you&rsquo;re approved.</p>
+    </aside>
     <section class="cform-sec" id="custom">
       <div class="sec-head">
         <div class="sidx mono">Custom request form</div>
         <h2 class="stitle">Tell me about<br><span class="ser">your tattoo</span>.</h2>
-        <p class="slead">10 quick questions, mostly taps, then your contact info. Approval comes by text, so double-check your number.</p>
-        <p class="slead">You see your design at your appointment. We adjust it together, and I only start once you love it.</p>
+        <p class="slead">10 quick questions, mostly taps. You see your design at your appointment, and I only start once you love it.</p>
       </div>
       <div class="cform-grid">
         <div class="cform-embed">
@@ -146,47 +154,10 @@
             height="3400"
             scrolling="no"></iframe>
         </div>
-        <aside class="cform-aside">
-          <div class="factbar">
-            <div class="fact">
-              <span class="fact__k mono">Now booking</span>
-              <span class="fact__v" data-nt="custom-wait">3 to 5 weeks out</span>
-              <span class="fact__n">Approved requests are scheduled in the order they come in. Send yours early for the best pick of dates.</span>
-            </div>
-            <div class="fact">
-              <span class="fact__k mono">Investment</span>
-              <span class="fact__v">From $250</span>
-              <span class="fact__n">Approved projects will receive a personalized estimate sent in response to form submissions.</span>
-            </div>
-          </div>
-          <div class="reassure mono">
-            <span><span class="dot"></span>Most requests get a reply in 1 to 3 business days</span>
-            <span>Submitting a request doesn&rsquo;t guarantee an appointment</span>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <section class="process" id="process">
-      <div class="sec-head">
-        <div class="sidx mono">The process</div>
-        <h2 class="stitle">Three easy steps,<br><span class="ser">one finished piece</span>.</h2>
-        <p class="slead">All custom work starts with one simple form. It lets us agree on direction and style early, so I show up on session day with the best possible tattoo ready for you.</p>
-      </div>
-      <div class="ptl ptl--still">
-        <div class="ptl__track">
-          <div class="ptl__fill"></div>
-          <span class="ptl__node is-on" style="left:0"></span>
-          <span class="ptl__node is-on" style="left:calc(33.333% - 4px)"></span>
-          <span class="ptl__node is-on" style="left:calc(66.667% - 4px)"></span>
-        </div>
-        <ol class="ptl__steps">
-          <li class="ptl__step"><span class="ptl__n mono">Step 01</span><span class="ptl__t">Submit your request</span></li>
-          <li class="ptl__step"><span class="ptl__n mono">Step 02</span><span class="ptl__t">Wait for approval</span></li>
-          <li class="ptl__step"><span class="ptl__n mono">Step 03</span><span class="ptl__t">Book your session</span></li>
-        </ol>
-      </div>
-    </section>
+    </div>
 
     <section class="reviews" id="reviews">
       <div class="sec-head">
@@ -358,7 +329,6 @@
       <div class="faq-head reveal">
         <div class="sidx mono">Questions</div>
         <h2 class="stitle">Good to know.</h2>
-        <p class="slead">Pick a topic. Quick answers below.</p>
       </div>
       <div class="faq-tabs" role="tablist" aria-label="FAQ topics">
         <button class="faq-tab" data-faq="custom" role="tab" aria-selected="false" data-cursor="link">Custom</button>
