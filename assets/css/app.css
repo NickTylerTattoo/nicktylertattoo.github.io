@@ -715,9 +715,9 @@ main > section:first-of-type{padding-top:clamp(104px,12vw,158px)}
 .foot-cols a:hover,.foot-base a:hover,.foot-cols a:focus-visible,.foot-base a:focus-visible{color:var(--bone);text-decoration-color:currentColor}
 
 /* ===== /custom/ first-visit fixes (Dec 30 2026) =====
-   Finished work in the hero, prices by size with examples below it, a calendar of
-   open days by the form, a jump that clears the fixed header, and a top bar button
-   that steps aside while the form is on screen. */
+   Finished work in the hero, prices by size with examples below it, the next open
+   date by the form, a jump that clears the fixed header, and a top bar button that
+   steps aside while the form is on screen. */
 #custom,#prices{scroll-margin-top:64px}
 .nav-cta{transition:background .3s,color .3s,border-color .3s,opacity .3s,visibility .3s}
 .nav-cta.is-away{opacity:0;visibility:hidden}
@@ -746,31 +746,27 @@ main > section:first-of-type{padding-top:clamp(104px,12vw,158px)}
   .cprice__pics img{flex:1 1 0;width:auto;min-width:0}
 }
 
-/* now booking: a calendar page with the real open days (backlog.js draws it). It sits above
-   the form on phones and rides beside it on computers. */
+/* next available: the first open day as a tear-off calendar page (backlog.js fills it). It sits
+   above the form on phones and rides beside it on computers. */
 .cbook{--gut:clamp(22px,5vw,64px);--top:clamp(34px,4vw,56px);position:relative;z-index:2;background:var(--ink);max-width:1280px;margin:0 auto;border-top:1px solid var(--line)}
 .cbook .cform-sec{margin:0;border-top:0;padding-top:var(--top)}
 .cbook .cform-grid{grid-template-columns:minmax(0,1fr)}
 .cbook .slead{text-wrap:balance}
-.cwhen{display:flex;flex-direction:column;gap:8px;margin:var(--top) var(--gut) 0;padding:20px 20px 18px;border:1px solid var(--line-2)}
+.cwhen{display:flex;align-items:center;gap:22px;margin:var(--top) var(--gut) 0;padding:26px 20px 24px;border:1px solid var(--line-2)}
+.cwhen__t{display:flex;flex-direction:column;gap:7px;min-width:0}
 .cwhen .fact__v::first-letter{text-transform:uppercase}
-.cwhen .fact__v{font-size:max(1.625rem, var(--fs-min, 0px));font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.cwhen__n{font-size:max(.9375rem, var(--fs-min, 0px));line-height:1.45;color:var(--bone-dim)}
-.cal{margin:12px 0 8px}
-.cal__h{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.cal__h b{font-weight:500;font-size:max(1.0625rem, var(--fs-min, 0px));letter-spacing:-.01em}
-.cal__h span{display:flex;align-items:center;gap:8px;font-size:max(.875rem, var(--fs-min, 0px));color:var(--bone-dim)}
-.cal__h span::before{content:"";width:14px;height:14px;background:rgba(184,169,138,.26);box-shadow:inset 0 0 0 1px rgba(184,169,138,.6)}
-.cal__g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding-top:8px;font-family:var(--mono);text-align:center}
-.cal__g u{text-decoration:none;font-size:max(.8125rem, var(--fs-min, 0px));line-height:26px;color:var(--bone-dim)}
-.cal__g i{position:relative;display:flex;align-items:center;justify-content:center;height:38px;font-style:normal;font-size:max(.9375rem, var(--fs-min, 0px));color:var(--bone-faint)}
-.cal__g .is-open{color:var(--bone);font-weight:700;background:rgba(184,169,138,.26);box-shadow:inset 0 0 0 1px rgba(184,169,138,.6)}
-.cal__g .is-first{z-index:1}
-.cal__g small{position:absolute;top:-7px;left:50%;transform:translateX(-50%);padding:0 3px;background:var(--ink);font-family:var(--sans);font-size:max(.8125rem, var(--fs-min, 0px));font-weight:500;line-height:1;color:var(--gold)}
-.cal__g svg{position:absolute;inset:-9px -8px;width:calc(100% + 16px);height:calc(100% + 18px);overflow:visible;pointer-events:none}
-.cal__g path{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round}   /* solid at rest; the dash below only draws it on */
-@media(prefers-reduced-motion:no-preference){.cal.is-seen path{animation:calring .9s .25s var(--ease) backwards}}
-@keyframes calring{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.cwhen .fact__v{font-size:max(1.5rem, var(--fs-min, 0px));font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.cwhen__n{font-size:max(.9375rem, var(--fs-min, 0px));line-height:1.4;color:var(--bone-dim);text-wrap:balance}
+/* the page: month bar, big day, weekday, two pins on top and one more sheet showing underneath */
+.cdate{position:relative;flex:0 0 108px;display:flex;flex-direction:column;border:1px solid var(--gold);background:var(--ink);text-align:center;box-shadow:0 5px 0 -1px var(--ink),0 5px 0 0 rgba(184,169,138,.5)}
+.cdate[hidden]{display:none}
+.cdate::before,.cdate::after{content:"";position:absolute;top:-8px;width:4px;height:15px;background:var(--bone);box-shadow:0 0 0 2px var(--ink)}
+.cdate::before{left:27px}
+.cdate::after{right:27px}
+.cdate span{font-family:var(--mono);font-size:max(.875rem, var(--fs-min, 0px));letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;line-height:1.3;min-height:1.3em}
+.cdate span:first-child{padding:9px 0 6px;background:var(--gold);color:var(--ink);min-height:calc(1.3em + 15px)}
+.cdate b{font-size:3.5rem;font-weight:700;letter-spacing:-.05em;line-height:1;min-height:1em;padding-top:8px;box-sizing:content-box}
+.cdate span:last-child{padding-bottom:10px;color:var(--bone-dim)}
 @media(max-width:600px){.cbook{--gut:18px}}   /* 18px = the phone section gutter */
 @media(min-width:941px){
   .cbook{display:grid;grid-template-columns:minmax(0,calc(545px + var(--gut))) minmax(300px,400px);column-gap:clamp(36px,6vw,96px);padding-right:var(--gut)}

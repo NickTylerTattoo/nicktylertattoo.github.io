@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css?v=20261230c">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261230d">
 <script src="/assets/js/config.js?v=20261222"></script>
-<script src="/assets/js/backlog.js?v=20261230" defer></script>
+<script src="/assets/js/backlog.js?v=20261230b" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
 </head>
 <body class="pg-custom">
@@ -119,19 +119,21 @@
     </section>
 
     <div class="cbook">
-    <!-- Open days come live from the Full Session calendar (assets/js/backlog.js draws them).
-         If that feed is down, only the line of text shows. Above the form on phones, beside it on computers. -->
-    <aside class="cwhen" id="when" aria-label="Now booking">
-      <span class="fact__k mono">Now booking</span>
-      <span class="fact__v" data-nt="custom-wait">3 to 5 weeks out</span>
-      <div class="cal" data-nt-cal></div>
-      <p class="cwhen__n">You pick your day once you&rsquo;re approved.</p>
+    <!-- The date is the first open day on the Full Session calendar, live (assets/js/backlog.js).
+         If that feed is down, only the text shows. Above the form on phones, beside it on computers. -->
+    <aside class="cwhen" id="when" aria-label="Next available date">
+      <div class="cdate" data-nt-date hidden><span></span><b></b><span></span></div>
+      <div class="cwhen__t">
+        <span class="fact__k mono">Next available</span>
+        <span class="fact__v" data-nt="custom-wait">3 to 5 weeks out</span>
+        <p class="cwhen__n">You pick your day once you&rsquo;re approved.</p>
+      </div>
     </aside>
     <section class="cform-sec" id="custom">
       <div class="sec-head">
         <div class="sidx mono">Custom request form</div>
         <h2 class="stitle">Tell me about<br><span class="ser">your tattoo</span>.</h2>
-        <p class="slead">10 quick questions, mostly taps. You see your design at your appointment, and I only start once you love it.</p>
+        <p class="slead">9 quick questions, mostly taps. You see your design at your appointment, and I only start once you love it.</p>
       </div>
       <div class="cform-grid">
         <div class="cform-embed">

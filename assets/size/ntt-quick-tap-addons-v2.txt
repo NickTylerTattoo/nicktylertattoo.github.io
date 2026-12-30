@@ -1,0 +1,38 @@
+NTT Quick Tap form add-ons v2 (Dec 30 2026)
+For ".02 Custom Request Form - Quick Tap" (GHL form cykuqoLLmqzNFaTbI96o). Replaces v1.
+v2: question 4 is five dots from Exact to Creative Freedom, question 8 is one grid of six buttons
+(Linework Feel plus Coverage Feel), question 10 and the text message checkbox are gone, and the
+review sits at the end of question 9.
+Part 1 sits at the end of Styles & Options > Advanced > Custom CSS.
+Part 2 sits at the end of the Html element, after ntt-size-cards-v5.txt.
+To undo either one, delete from its first comment line down and save the form.
+
+===== PART 1: CUSTOM CSS =====
+/* first-visit fixes, round 2, Dec 30 2026. To undo, delete from this line down. */
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .flex-col > div{position:relative;grid-template-columns:repeat(5,44px);justify-content:space-between;gap:0;width:calc(100% + 24px)!important;margin:0 -12px!important;padding:0 0 36px!important;background:linear-gradient(#45433f,#45433f) center 21px/calc(100% - 44px) 2px no-repeat}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .flex-col > div::before{content:"Exact";position:absolute;left:12px;top:46px;font-size:15px;line-height:20px;color:#edeae3}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .flex-col > div::after{content:"Creative Freedom";position:absolute;right:12px;top:46px;font-size:15px;line-height:20px;color:#edeae3}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] :is(.option-radio,.standard-radio-container){position:static!important;display:block!important;width:44px!important;height:44px!important;line-height:0}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .standard-radio-container input[type=radio]{-webkit-appearance:none!important;appearance:none!important;position:static!important;display:block!important;width:44px!important;height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;box-shadow:none!important;transform:none!important;opacity:1!important;background:radial-gradient(circle,#0a0a0b 0 8px,#8f8d88 8.6px 9.6px,#0a0a0b 10.2px 14px,transparent 14.6px)!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .standard-radio-container input[type=radio]:checked{background:radial-gradient(circle,#b8a98a 0 8.6px,#0a0a0b 9.2px 11.6px,#b8a98a 12.2px 13.6px,transparent 14.2px)!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .standard-radio-container input[type=radio]:focus-visible{outline:2px solid #edeae3;outline-offset:-3px}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .standard-radio-container label{position:absolute!important;left:12px;right:12px;top:68px;display:block!important;width:auto;height:auto;min-height:0;padding:0!important;border:0;text-align:center;font-size:15px!important;line-height:20px;opacity:0;pointer-events:none}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .standard-radio-container input[type=radio]::before,#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .standard-radio-container input[type=radio]::after{content:none!important;display:none!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="5wkec96S"] .standard-radio-container input[type=radio]:checked + label{opacity:1;background:none;color:#b8a98a!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="ZL2TM0zJ"] label.field-label::after{content:none!important;display:none!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="yA8MXqxM"]{margin-top:-10px!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="yA8MXqxM"] label.field-label{position:absolute!important;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#_builder-form#_builder-form .form-field-wrapper[id*="yA8MXqxM"] .flex-col > div{grid-template-columns:repeat(3,minmax(0,1fr))}
+#_builder-form#_builder-form .form-field-wrapper:is([id*="ZL2TM0zJ"],[id*="yA8MXqxM"]) .standard-radio-container label{min-height:54px;padding:6px!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="_phone_"] .short-label{text-wrap:pretty}
+#_builder-form#_builder-form .form-field-wrapper:is([id*="3ujKKVBz"],[id*="NEE4quqF"]) label.field-label::after{content:"optional";margin-left:8px;font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:#9a9893}
+#_builder-form#_builder-form .form-field-wrapper[id*="IJtoIx6r"] .error{font-size:0!important}
+#_builder-form#_builder-form .form-field-wrapper[id*="IJtoIx6r"] .error::after{content:"Please check this box to send your request.";font-size:14px}
+#_builder-form#_builder-form .form-field-wrapper[id*="IJtoIx6r"] .standard-checkbox-container{display:flex!important;align-items:center}
+#_builder-form#_builder-form .form-field-wrapper[id*="IJtoIx6r"] .standard-checkbox-container label{flex:1;padding:11px 0!important}
+#_builder-form#_builder-form .form-builder--btn-submit::after{content:"I read every one myself. You'll hear from me in 1 to 3 business days. If it's a fit, you'll get a private booking link."}
+
+===== PART 2: HTML ELEMENT =====
+<!-- NTT review line (Dec 30 2026): two sentences of one Google review, word for word, at the end of question 09 (field vx1M7lbKVe12yxCBmucy), right above YOUR DETAILS. To undo, delete from this line down. -->
+<style>#nrv{margin:34px 0 0!important;padding:0 0 0 16px!important;border-left:2px solid #B8A98A;text-align:left}#nrv div{font-size:14px;line-height:1;letter-spacing:.14em;color:#B8A98A}#nrv blockquote{margin:10px 0 0!important;padding:0!important;font-size:16px;line-height:1.5;color:#EDEAE3}#nrv figcaption{margin:8px 0 0!important;font-size:15px;line-height:1.45;color:#9A9893}</style>
+<script>(function(){if(window.__nttReview)return;window.__nttReview=1;var el=null;function put(){var w=document.querySelector('[id*="_vx1M7lbKVe12yxCBmucy_"]');if(!w||(el&&w.contains(el)))return;if(!el){el=document.createElement('figure');el.id='nrv';el.innerHTML='<div role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;I just got my first tattoo and I couldn&rsquo;t be happier. From the moment I walked in, Nick was super welcoming and made me feel at ease.&rdquo;</blockquote><figcaption>Natalia J. on Google</figcaption>';}w.appendChild(el);}put();setInterval(put,500);})();</script>
