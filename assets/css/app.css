@@ -794,9 +794,9 @@ main > section:first-of-type{padding-top:clamp(104px,12vw,158px)}
   /* the photo of Nick drawing ends before the steps, so they sit on plain ink */
   .chero--work .chero__bg,.chero--work .chero__scrim{height:min(100%,760px)}
   .chero--work .chero__scrim{background:linear-gradient(rgba(10,10,11,.86),rgba(10,10,11,.86) 62%,var(--ink) 100%)}
-  /* the photos say it, and the button needs the room */
-  .chero--work .slead{display:none}
+  .chero--work .csteps{margin-top:18px}
   .chero--work .cwork{margin-top:16px}
+  .chero--work .cwork img{width:168px}
 }
 /* computers: words, steps and button on the left, the four photos beside them. The section fills
    the screen, so prices always start below it. */
@@ -813,11 +813,12 @@ main > section:first-of-type{padding-top:clamp(104px,12vw,158px)}
   /* the row of photos runs to both screen edges, so the cut-off one says swipe (18px = the phone gutter) */
   .cwork{margin-left:-18px;margin-right:-18px;padding:0 18px;scroll-padding-left:18px}
 }
+@media(max-width:380px){.chero--work .sidx{letter-spacing:.12em}}   /* the top line stays on one line */
 /* short phones: keep the main button on the first screen */
 @media(max-width:760px) and (max-height:720px){
   .chero--work .csteps{margin-top:16px}
   .chero--work .cwork{margin-top:14px}
-  .chero--work .cwork img{width:156px}
+  .chero--work .cwork img{width:124px}
   .chero--work .chero-cta{margin-top:24px}
   .chero--work .crate{margin-top:20px;row-gap:4px}
 }
