@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/app.css?v=20261223">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261230">
 <script src="/assets/js/config.js?v=20261222"></script>
 <script src="/assets/js/backlog.js?v=20261021" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=598145411993915&ev=PageView&noscript=1"/></noscript>
@@ -50,30 +50,51 @@
 
   <main id="top">
 
-    <section class="chero" id="intro">
+    <section class="chero chero--work" id="intro">
       <img class="chero__bg" src="/assets/custom-hero.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
       <div class="chero__scrim" aria-hidden="true"></div>
       <div class="chero__in">
+        <div class="chero__main">
         <div class="sidx mono">Custom tattoo booking &middot; Selden, NY</div>
         <h1 class="stitle stitle--hero">Let&rsquo;s design your<br><span class="ser">custom tattoo</span>.</h1>
         <p class="slead">Black and grey fine line, ornamental and illustrative work, from palm-sized pieces to full sleeves.</p>
+        <!-- Finished work, all four already on /fineline/. A size, time or price goes in a
+             caption only when Nick has confirmed it for that piece. -->
+        <div class="cwork" role="group" aria-label="Finished tattoos by Nick Tyler" tabindex="0">
+          <figure><img src="/assets/custom/work-snake-lilies.webp" width="480" height="600" alt="Black and grey snake wrapped through lilies down the ribs, tattooed by Nick Tyler" decoding="async"><figcaption><b>Snake and lilies</b>Ribs, 12 in, $875</figcaption></figure>
+          <figure><img src="/assets/custom/work-ornamental-chest.webp" width="480" height="600" alt="Ornamental leaves and dotwork across the chest and collarbones, tattooed by Nick Tyler" decoding="async"><figcaption><b>Ornamental collar</b>Chest</figcaption></figure>
+          <figure><img src="/assets/custom/work-floral-date.webp" width="480" height="600" alt="Fine line wildflowers with a date on the inner forearm, tattooed by Nick Tyler" decoding="async"><figcaption><b>Wildflowers, a date</b>Forearm</figcaption></figure>
+          <figure><img src="/assets/custom/work-rose.webp" width="480" height="600" alt="Single fine line rose in purple ink on the forearm, tattooed by Nick Tyler" loading="lazy" decoding="async"><figcaption><b>One rose</b>Forearm</figcaption></figure>
+        </div>
         <div class="crate">
           <span class="crate__num">5.0</span>
           <span class="crate__stars" role="img" aria-label="Rated 5.0 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           <span class="crate__say">5.0 across <span data-rv="count">141</span> Google reviews</span>
+        </div>
+        <div class="chero-cta">
+          <a href="#custom" class="btn btn--solid" data-cursor="link" data-track="hero_cta">Start your request <span aria-hidden="true">&darr;</span></a>
         </div>
         <ol class="csteps mono" aria-label="How it works">
           <li><span class="csteps__n">01</span>Send your idea</li>
           <li><span class="csteps__n">02</span>Approval by text</li>
           <li><span class="csteps__n">03</span>Book your session</li>
         </ol>
-        <div class="chero-cta">
-          <a href="#custom" class="btn btn--solid" data-cursor="link" data-track="hero_cta">Start your request <span aria-hidden="true">&darr;</span></a>
-        </div>
         <div class="chero-meta mono">
           <span><span class="dot"></span>Now booking &middot; <span data-nt="custom-wait">3 to 5 weeks out</span></span>
-          <span>Custom pieces from $250</span>
           <span>Replies in 1 to 3 business days</span>
+        </div>
+        </div>
+        <!-- Price guide. $250 an hour, one hour minimum; over one day is $1,200 a session up to
+             6 hours, down from $1,500 (Nick, Dec 25 2026). Deposits $150 and $250 (Dec 30 2026). -->
+        <div class="cprice">
+          <h2 class="cprice__h">Custom pieces from $250</h2>
+          <dl class="cprice__l">
+            <div><dt>Most pieces hand size and smaller</dt><dd>$250 to $750</dd></div>
+            <div><dt>Bigger than your hand</dt><dd>from $750</dd></div>
+            <div><dt>Sleeves and bigger projects</dt><dd>$1,200 a session</dd><dd class="cprice__n">Up to 6 hours each, down from $1,500</dd></div>
+          </dl>
+          <p>$250 an hour, one hour minimum. You get your own estimate before you book.</p>
+          <p>A deposit holds your date: $150 for most tattoos hand size and smaller, $250 for bigger ones. It comes off your total.</p>
         </div>
       </div>
     </section>
@@ -82,7 +103,8 @@
       <div class="sec-head">
         <div class="sidx mono">Custom request form</div>
         <h2 class="stitle">Tell me about<br><span class="ser">your tattoo</span>.</h2>
-        <p class="slead">9 quick questions, mostly taps. Approval comes by text, so double-check your number.</p>
+        <p class="slead">10 quick questions, mostly taps, then your contact info. Approval comes by text, so double-check your number.</p>
+        <p class="slead">You see your design at your appointment. We adjust it together, and I only start once you love it.</p>
       </div>
       <div class="cform-grid">
         <div class="cform-embed">
@@ -110,7 +132,7 @@
             <div class="fact">
               <span class="fact__k mono">Now booking</span>
               <span class="fact__v" data-nt="custom-wait">3 to 5 weeks out</span>
-              <span class="fact__n">Approved requests are scheduled in the order they come in. Submit early to lock in your preferred timeframe.</span>
+              <span class="fact__n">Approved requests are scheduled in the order they come in. Send yours early for the best pick of dates.</span>
             </div>
             <div class="fact">
               <span class="fact__k mono">Investment</span>
@@ -383,7 +405,7 @@
   </script>
   <script src="https://link.inkedin.tools/js/form_embed.js"></script>
   <script src="/assets/js/catalog.js?v=20261003"></script>
-  <script src="/assets/js/app.js?v=20261118"></script>
+  <script src="/assets/js/app.js?v=20261230"></script>
 <script src="/assets/js/reviews.js?v=20261223"></script>
 </body>
 </html>

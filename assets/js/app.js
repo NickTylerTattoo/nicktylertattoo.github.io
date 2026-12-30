@@ -692,6 +692,16 @@ function mobilebarReveal(){
     {rootMargin:'0px 0px -15% 0px'}).observe(form);
 }
 
+/* ---------- Top bar button: steps aside while the form is on screen ----------
+   It jumps to the top of the form, so a tap halfway down threw people back to
+   question 1. Runs wherever that button and the form share a page. */
+function navCtaAtForm(){
+  if (STILL) return;
+  const cta = $('.nav-cta[href="#custom"]');
+  new IntersectionObserver(es => cta.classList.toggle('is-away', es[0].isIntersecting),
+    {rootMargin:'-72px 0px -45% 0px'}).observe($('#custom'));
+}
+
 /* ---------- FAQ (three tiles + accordion) ---------- */
 const FAQ = {
   /* /fineline/ only. Keep the price and session lines in step with the
@@ -794,6 +804,7 @@ function init(){
   need('#faqList', faq);
   need(['#processVideo','#ptlFill'], processTimeline);
   need('#mobilebar', mobilebarReveal);
+  need(['.nav-cta[href="#custom"]','#custom .cform-embed'], navCtaAtForm);
   customForm();          // already no-ops when the embed is absent
   reveals();
 
