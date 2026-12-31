@@ -166,7 +166,7 @@ Short and soft, about a third of a second. Content is visible before any animati
 - **Second button:** hairline outline, bone or champagne text.
 - **Card:** panel fill, one hairline border, 20px padding. No cards inside cards.
 - **Anything people tap:** at least 44px tall.
-- **Finished tattoo photos in carousels:** seamless dark charcoal backdrop, a little lighter behind the subject, darker at the edges.
+- **Finished tattoo photos in carousels:** dark green backdrop, a soft green glow behind the subject, near black at the edges.
 - **Photos behind words:** black and white, blurred, dark enough that the words sit on flat ground.
 
 ## Do's and Don'ts
